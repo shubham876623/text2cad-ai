@@ -1,0 +1,80 @@
+{
+  "prompt": "A rectangular block 80mm x 60mm x 10mm , with counter-bored holes for M2 socket head cap screws at the corners, and a circular pocket 22mm in diameter in the middle for a bearing."
+}
+{
+  "prompt": "“>Z” selects the top most face of the resulting box. The hole is located in the center because the default origin of a working plane is the projected origin of the last Workplane, the last Workplane having origin at (0,0,0) the projection is at the center of the face. The default hole depth is through the entire part."
+}
+
+{
+  "prompt": "Design a simple car wheel with 5 spokes. The wheel should have an outer diameter of 600 mm, a width of 200 mm, and a central hub hole of 60 mm"
+}
+
+{
+  "prompt": "draw a cylinder"
+}
+
+{
+  "prompt": "draw a cube with 5 "
+}
+{
+  "prompt": "Design a car wheel"
+}
+
+{
+  "prompt": "You can create polygons for each stack point if you would like. Useful in 3d printers whose firmware does not correct for small hole sizes."
+}
+
+{
+  "prompt": "Make a bracket: an L-shaped piece with legs 50mm x 20mm, thickness 5mm, and 10mm holes on each leg for mounting."
+}
+
+Design a rectangular base plate:
+- Size: 100mm x 60mm
+- Thickness: 8mm
+- Four M4 screw holes, 5mm from each corner
+- A 20mm diameter circular pocket in the center, 3mm deep
+- Output as a solid assigned to variable `result`
+
+
+
+----------------------------
+
+Design a custom car wheel:
+- Outer diameter: 120mm
+- Width: 40mm
+- 5 symmetrical spokes, each 12mm wide
+- Central bore: 20mm diameter
+- 5 bolt holes on a 60mm bolt circle (M6 size)
+- Add 2mm fillet on all spoke edges
+- Return as a solid assigned to `result`
+
+
+--------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+--------------------------------------
+not working
+Design an L-shaped mounting bracket:
+- Two legs 50mm long, 20mm wide, 5mm thick
+- 5mm fillet on the inner corner
+- One 6mm hole on each leg, centered 15mm from the corner
+- Assign final solid to `result`
+
+
+----
+Design a shaft coupling:
+- Outer diameter: 60mm
+- Thickness: 20mm
+- Central bore: 20mm
+- 4 bolt holes (M6) on a 40mm bolt circle
+- Add a 3mm keyway in the bore
+- Output as `result`

@@ -1,0 +1,8 @@
+cadquery
+trimesh
+chroma
+chromadb
+sentence-transformers
+openai
+fastapi
+uvicorn

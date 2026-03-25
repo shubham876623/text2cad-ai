@@ -1,0 +1,2939 @@
+[
+  {
+    "class": "Workplane",
+    "name": "add",
+    "signature": "(self, obj)",
+    "description": "Adds an object or a list of objects to the stack"
+  },
+  {
+    "class": "Workplane",
+    "name": "all",
+    "signature": "(self: ~T) -> List[~T]",
+    "description": "Return a list of all CQ objects on the stack."
+  },
+  {
+    "class": "Workplane",
+    "name": "ancestors",
+    "signature": "(self: ~T, kind: Literal['Vertex', 'Edge', 'Wire', 'Face', 'Shell', 'Solid', 'CompSolid', 'Compound'], tag: Optional[str] = None) -> ~T",
+    "description": "Select topological ancestors."
+  },
+  {
+    "class": "Workplane",
+    "name": "box",
+    "signature": "(self: ~T, length: float, width: float, height: float, centered: Union[bool, Tuple[bool, bool, bool]] = True, combine: Union[bool, Literal['cut', 'a', 's']] = True, clean: bool = True) -> ~T",
+    "description": "Return a 3d box with specified dimensions for each object on the stack."
+  },
+  {
+    "class": "Workplane",
+    "name": "cboreHole",
+    "signature": "(self: ~T, diameter: float, cboreDiameter: float, cboreDepth: float, depth: Optional[float] = None, clean: bool = True) -> ~T",
+    "description": "Makes a counterbored hole for each item on the stack."
+  },
+  {
+    "class": "Workplane",
+    "name": "center",
+    "signature": "(self: ~T, x: float, y: float) -> ~T",
+    "description": "Shift local coordinates to the specified location."
+  },
+  {
+    "class": "Workplane",
+    "name": "chamfer",
+    "signature": "(self: ~T, length: float, length2: Optional[float] = None) -> ~T",
+    "description": "Chamfers a solid on the selected edges."
+  },
+  {
+    "class": "Workplane",
+    "name": "circle",
+    "signature": "(self: ~T, radius: float, forConstruction: bool = False) -> ~T",
+    "description": "Make a circle for each item on the stack."
+  },
+  {
+    "class": "Workplane",
+    "name": "clean",
+    "signature": "(self: ~T) -> ~T",
+    "description": "Cleans the current solid by removing unwanted edges from the"
+  },
+  {
+    "class": "Workplane",
+    "name": "close",
+    "signature": "(self: ~T) -> ~T",
+    "description": "End construction, and attempt to build a closed wire."
+  },
+  {
+    "class": "Workplane",
+    "name": "combine",
+    "signature": "(self: ~T, clean: bool = True, glue: bool = False, tol: Optional[float] = None) -> ~T",
+    "description": "Attempts to combine all of the items on the stack into a single item."
+  },
+  {
+    "class": "Workplane",
+    "name": "combineSolids",
+    "signature": "(self, otherCQToCombine: Optional[ForwardRef('Workplane')] = None) -> 'Workplane'",
+    "description": "!!!DEPRECATED!!! use union()"
+  },
+  {
+    "class": "Workplane",
+    "name": "compounds",
+    "signature": "(self: ~T, selector: Union[str, cadquery.selectors.Selector, NoneType] = None, tag: Optional[str] = None) -> ~T",
+    "description": "Select compounds on the stack, optionally filtering the selection. If there are multiple"
+  },
+  {
+    "class": "Workplane",
+    "name": "consolidateWires",
+    "signature": "(self: ~T) -> ~T",
+    "description": "Attempt to consolidate wires on the stack into a single."
+  },
+  {
+    "class": "Workplane",
+    "name": "copyWorkplane",
+    "signature": "(self, obj: ~T) -> ~T",
+    "description": "Copies the workplane from obj."
+  },
+  {
+    "class": "Workplane",
+    "name": "cskHole",
+    "signature": "(self: ~T, diameter: float, cskDiameter: float, cskAngle: float, depth: Optional[float] = None, clean: bool = True) -> ~T",
+    "description": "Makes a countersunk hole for each item on the stack."
+  },
+  {
+    "class": "Workplane",
+    "name": "cut",
+    "signature": "(self: ~T, toCut: Union[ForwardRef('Workplane'), cadquery.occ_impl.shapes.Solid, cadquery.occ_impl.shapes.Compound], clean: bool = True, tol: Optional[float] = None) -> ~T",
+    "description": "Cuts the provided solid from the current solid, IE, perform a solid subtraction."
+  },
+  {
+    "class": "Workplane",
+    "name": "cutBlind",
+    "signature": "(self: ~T, until: Union[float, Literal['next', 'last'], cadquery.occ_impl.shapes.Face], clean: bool = True, both: bool = False, taper: Optional[float] = None) -> ~T",
+    "description": "Use all un-extruded wires in the parent chain to create a prismatic cut from existing solid."
+  },
+  {
+    "class": "Workplane",
+    "name": "cutEach",
+    "signature": "(self: ~T, fcn: Callable[[cadquery.occ_impl.geom.Location], cadquery.occ_impl.shapes.Shape], useLocalCoords: bool = False, clean: bool = True) -> ~T",
+    "description": "Evaluates the provided function at each point on the stack (ie, eachpoint)"
+  },
+  {
+    "class": "Workplane",
+    "name": "cutThruAll",
+    "signature": "(self: ~T, clean: bool = True, taper: float = 0) -> ~T",
+    "description": "Use all un-extruded wires in the parent chain to create a prismatic cut from existing solid."
+  },
+  {
+    "class": "Workplane",
+    "name": "cylinder",
+    "signature": "(self: ~T, height: float, radius: float, direct: cadquery.occ_impl.geom.Vector = Vector: (0.0, 0.0, 1.0), angle: float = 360, centered: Union[bool, Tuple[bool, bool, bool]] = True, combine: Union[bool, Literal['cut', 'a', 's']] = True, clean: bool = True) -> ~T",
+    "description": "Returns a cylinder with the specified radius and height for each point on the stack"
+  },
+  {
+    "class": "Workplane",
+    "name": "each",
+    "signature": "(self: ~T, callback: Callable[[Union[cadquery.occ_impl.geom.Vector, cadquery.occ_impl.geom.Location, cadquery.occ_impl.shapes.Shape, cadquery.sketch.Sketch]], cadquery.occ_impl.shapes.Shape], useLocalCoordinates: bool = False, combine: Union[bool, Literal['cut', 'a', 's']] = True, clean: bool = True) -> ~T",
+    "description": "Runs the provided function on each value in the stack, and collects the return values into"
+  },
+  {
+    "class": "Workplane",
+    "name": "eachpoint",
+    "signature": "(self: ~T, callback: Callable[[cadquery.occ_impl.geom.Location], cadquery.occ_impl.shapes.Shape], useLocalCoordinates: bool = False, combine: Union[bool, Literal['cut', 'a', 's']] = False, clean: bool = True) -> ~T",
+    "description": "Same as each(), except each item on the stack is converted into a point before it"
+  },
+  {
+    "class": "Workplane",
+    "name": "edges",
+    "signature": "(self: ~T, selector: Union[str, cadquery.selectors.Selector, NoneType] = None, tag: Optional[str] = None) -> ~T",
+    "description": "Select the edges of objects on the stack, optionally filtering the selection. If there are"
+  },
+  {
+    "class": "Workplane",
+    "name": "ellipse",
+    "signature": "(self: ~T, x_radius: float, y_radius: float, rotation_angle: float = 0.0, forConstruction: bool = False) -> ~T",
+    "description": "Make an ellipse for each item on the stack."
+  },
+  {
+    "class": "Workplane",
+    "name": "ellipseArc",
+    "signature": "(self: ~T, x_radius: float, y_radius: float, angle1: float = 360, angle2: float = 360, rotation_angle: float = 0.0, sense: Literal[-1, 1] = 1, forConstruction: bool = False, startAtCurrent: bool = True, makeWire: bool = False) -> ~T",
+    "description": "Draw an elliptical arc with x and y radiuses either with start point at current point or"
+  },
+  {
+    "class": "Workplane",
+    "name": "end",
+    "signature": "(self, n: int = 1) -> 'Workplane'",
+    "description": "Return the nth parent of this CQ element"
+  },
+  {
+    "class": "Workplane",
+    "name": "exportSvg",
+    "signature": "(self, fileName: str) -> None",
+    "description": "Exports the first item on the stack as an SVG file"
+  },
+  {
+    "class": "Workplane",
+    "name": "extrude",
+    "signature": "(self: ~T, until: Union[float, Literal['next', 'last'], cadquery.occ_impl.shapes.Face], combine: Union[bool, Literal['cut', 'a', 's']] = True, clean: bool = True, both: bool = False, taper: Optional[float] = None) -> ~T",
+    "description": "Use all un-extruded wires in the parent chain to create a prismatic solid."
+  },
+  {
+    "class": "Workplane",
+    "name": "faces",
+    "signature": "(self: ~T, selector: Union[str, cadquery.selectors.Selector, NoneType] = None, tag: Optional[str] = None) -> ~T",
+    "description": "Select the faces of objects on the stack, optionally filtering the selection. If there are"
+  },
+  {
+    "class": "Workplane",
+    "name": "fillet",
+    "signature": "(self: ~T, radius: float) -> ~T",
+    "description": "Fillets a solid on the selected edges."
+  },
+  {
+    "class": "Workplane",
+    "name": "findFace",
+    "signature": "(self, searchStack: bool = True, searchParents: bool = True) -> cadquery.occ_impl.shapes.Face",
+    "description": "Finds the first face object in the chain, searching from the current node"
+  },
+  {
+    "class": "Workplane",
+    "name": "findSolid",
+    "signature": "(self, searchStack: bool = True, searchParents: bool = True) -> Union[cadquery.occ_impl.shapes.Solid, cadquery.occ_impl.shapes.Compound]",
+    "description": "Finds the first solid object in the chain, searching from the current node"
+  },
+  {
+    "class": "Workplane",
+    "name": "first",
+    "signature": "(self: ~T) -> ~T",
+    "description": "Return the first item on the stack"
+  },
+  {
+    "class": "Workplane",
+    "name": "hLine",
+    "signature": "(self: ~T, distance: float, forConstruction: bool = False) -> ~T",
+    "description": "Make a horizontal line from the current point the provided distance"
+  },
+  {
+    "class": "Workplane",
+    "name": "hLineTo",
+    "signature": "(self: ~T, xCoord: float, forConstruction: bool = False) -> ~T",
+    "description": "Make a horizontal line from the current point to the provided x coordinate."
+  },
+  {
+    "class": "Workplane",
+    "name": "hole",
+    "signature": "(self: ~T, diameter: float, depth: Optional[float] = None, clean: bool = True) -> ~T",
+    "description": "Makes a hole for each item on the stack."
+  },
+  {
+    "class": "Workplane",
+    "name": "interpPlate",
+    "signature": "(self: ~T, surf_edges: Union[Sequence[Union[Tuple[float, float], Tuple[float, float, float], cadquery.occ_impl.geom.Vector]], Sequence[Union[cadquery.occ_impl.shapes.Edge, cadquery.occ_impl.shapes.Wire]], ForwardRef('Workplane')], surf_pts: Sequence[Union[Tuple[float, float], Tuple[float, float, float], cadquery.occ_impl.geom.Vector]] = [], thickness: float = 0, combine: Union[bool, Literal['cut', 'a', 's']] = False, clean: bool = True, degree: int = 3, nbPtsOnCur: int = 15, nbIter: int = 2, anisotropy: bool = False, tol2d: float = 1e-05, tol3d: float = 0.0001, tolAng: float = 0.01, tolCurv: float = 0.1, maxDeg: int = 8, maxSegments: int = 9) -> ~T",
+    "description": "Returns a plate surface that is 'thickness' thick, enclosed by 'surf_edge_pts' points, and going"
+  },
+  {
+    "class": "Workplane",
+    "name": "intersect",
+    "signature": "(self: ~T, toIntersect: Union[ForwardRef('Workplane'), cadquery.occ_impl.shapes.Solid, cadquery.occ_impl.shapes.Compound], clean: bool = True, tol: Optional[float] = None) -> ~T",
+    "description": "Intersects the provided solid from the current solid."
+  },
+  {
+    "class": "Workplane",
+    "name": "item",
+    "signature": "(self: ~T, i: int) -> ~T",
+    "description": "Return the ith item on the stack."
+  },
+  {
+    "class": "Workplane",
+    "name": "largestDimension",
+    "signature": "(self) -> float",
+    "description": "Finds the largest dimension in the stack."
+  },
+  {
+    "class": "Workplane",
+    "name": "last",
+    "signature": "(self: ~T) -> ~T",
+    "description": "Return the last item on the stack."
+  },
+  {
+    "class": "Workplane",
+    "name": "line",
+    "signature": "(self: ~T, xDist: float, yDist: float, forConstruction: bool = False) -> ~T",
+    "description": "Make a line from the current point to the provided point, using"
+  },
+  {
+    "class": "Workplane",
+    "name": "lineTo",
+    "signature": "(self: ~T, x: float, y: float, forConstruction: bool = False) -> ~T",
+    "description": "Make a line from the current point to the provided point"
+  },
+  {
+    "class": "Workplane",
+    "name": "loft",
+    "signature": "(self: ~T, ruled: bool = False, combine: Union[bool, Literal['cut', 'a', 's']] = True, clean: bool = True) -> ~T",
+    "description": "Make a lofted solid, through the set of wires."
+  },
+  {
+    "class": "Workplane",
+    "name": "mirror",
+    "signature": "(self: ~T, mirrorPlane: Union[Literal['XY', 'YX', 'XZ', 'ZX', 'YZ', 'ZY'], Tuple[float, float], Tuple[float, float, float], cadquery.occ_impl.geom.Vector, cadquery.occ_impl.shapes.Face, ForwardRef('Workplane')] = 'XY', basePointVector: Union[Tuple[float, float], Tuple[float, float, float], cadquery.occ_impl.geom.Vector, NoneType] = None, union: bool = False) -> ~T",
+    "description": "Mirror a single CQ object."
+  },
+  {
+    "class": "Workplane",
+    "name": "mirrorX",
+    "signature": "(self: ~T) -> ~T",
+    "description": "Mirror entities around the x axis of the workplane plane."
+  },
+  {
+    "class": "Workplane",
+    "name": "mirrorY",
+    "signature": "(self: ~T) -> ~T",
+    "description": "Mirror entities around the y axis of the workplane plane."
+  },
+  {
+    "class": "Workplane",
+    "name": "move",
+    "signature": "(self: ~T, xDist: float = 0, yDist: float = 0) -> ~T",
+    "description": "Move the specified distance from the current point, without drawing."
+  },
+  {
+    "class": "Workplane",
+    "name": "moveTo",
+    "signature": "(self: ~T, x: float = 0, y: float = 0) -> ~T",
+    "description": "Move to the specified point, without drawing."
+  },
+  {
+    "class": "Workplane",
+    "name": "newObject",
+    "signature": "(self: ~T, objlist: Iterable[Union[cadquery.occ_impl.geom.Vector, cadquery.occ_impl.geom.Location, cadquery.occ_impl.shapes.Shape, cadquery.sketch.Sketch]]) -> ~T",
+    "description": "Create a new workplane object from this one."
+  },
+  {
+    "class": "Workplane",
+    "name": "offset2D",
+    "signature": "(self: ~T, d: float, kind: Literal['arc', 'intersection', 'tangent'] = 'arc', forConstruction: bool = False) -> ~T",
+    "description": "Creates a 2D offset wire."
+  },
+  {
+    "class": "Workplane",
+    "name": "parametricCurve",
+    "signature": "(self: ~T, func: Callable[[float], Union[Tuple[float, float], Tuple[float, float, float], cadquery.occ_impl.geom.Vector]], N: int = 400, start: float = 0, stop: float = 1, tol: float = 1e-06, minDeg: int = 1, maxDeg: int = 6, smoothing: Optional[Tuple[float, float, float]] = (1, 1, 1), makeWire: bool = True) -> ~T",
+    "description": "Create a spline curve approximating the provided function."
+  },
+  {
+    "class": "Workplane",
+    "name": "parametricSurface",
+    "signature": "(self: ~T, func: Callable[[float, float], Union[Tuple[float, float], Tuple[float, float, float], cadquery.occ_impl.geom.Vector]], N: int = 20, start: float = 0, stop: float = 1, tol: float = 0.01, minDeg: int = 1, maxDeg: int = 6, smoothing: Optional[Tuple[float, float, float]] = (1, 1, 1)) -> ~T",
+    "description": "Create a spline surface approximating the provided function."
+  },
+  {
+    "class": "Workplane",
+    "name": "placeSketch",
+    "signature": "(self: ~T, *sketches: cadquery.sketch.Sketch) -> ~T",
+    "description": "Place the provided sketch(es) based on the current items on the stack."
+  },
+  {
+    "class": "Workplane",
+    "name": "polarArray",
+    "signature": "(self: ~T, radius: float, startAngle: float, angle: float, count: int, fill: bool = True, rotate: bool = True) -> ~T",
+    "description": "Creates a polar array of points and pushes them onto the stack."
+  },
+  {
+    "class": "Workplane",
+    "name": "polarLine",
+    "signature": "(self: ~T, distance: float, angle: float, forConstruction: bool = False) -> ~T",
+    "description": "Make a line of the given length, at the given angle from the current point"
+  },
+  {
+    "class": "Workplane",
+    "name": "polarLineTo",
+    "signature": "(self: ~T, distance: float, angle: float, forConstruction: bool = False) -> ~T",
+    "description": "Make a line from the current point to the given polar coordinates"
+  },
+  {
+    "class": "Workplane",
+    "name": "polygon",
+    "signature": "(self: ~T, nSides: int, diameter: float, forConstruction: bool = False, circumscribed: bool = False) -> ~T",
+    "description": "Make a polygon for each item on the stack."
+  },
+  {
+    "class": "Workplane",
+    "name": "polyline",
+    "signature": "(self: ~T, listOfXYTuple: Sequence[Union[Tuple[float, float], Tuple[float, float, float], cadquery.occ_impl.geom.Vector]], forConstruction: bool = False, includeCurrent: bool = False) -> ~T",
+    "description": "Create a polyline from a list of points"
+  },
+  {
+    "class": "Workplane",
+    "name": "pushPoints",
+    "signature": "(self: ~T, pntList: Iterable[Union[Tuple[float, float], Tuple[float, float, float], cadquery.occ_impl.geom.Vector, cadquery.occ_impl.geom.Location]]) -> ~T",
+    "description": "Pushes a list of points onto the stack as vertices."
+  },
+  {
+    "class": "Workplane",
+    "name": "radiusArc",
+    "signature": "(self: ~T, endPoint: Union[Tuple[float, float], Tuple[float, float, float], cadquery.occ_impl.geom.Vector], radius: float, forConstruction: bool = False) -> ~T",
+    "description": "Draw an arc from the current point to endPoint with an arc defined by the radius."
+  },
+  {
+    "class": "Workplane",
+    "name": "rarray",
+    "signature": "(self: ~T, xSpacing: float, ySpacing: float, xCount: int, yCount: int, center: Union[bool, Tuple[bool, bool]] = True) -> ~T",
+    "description": "Creates an array of points and pushes them onto the stack."
+  },
+  {
+    "class": "Workplane",
+    "name": "rect",
+    "signature": "(self: ~T, xLen: float, yLen: float, centered: Union[bool, Tuple[bool, bool]] = True, forConstruction: bool = False) -> ~T",
+    "description": "Make a rectangle for each item on the stack."
+  },
+  {
+    "class": "Workplane",
+    "name": "revolve",
+    "signature": "(self: ~T, angleDegrees: float = 360.0, axisStart: Union[Tuple[float, float], Tuple[float, float, float], cadquery.occ_impl.geom.Vector, NoneType] = None, axisEnd: Union[Tuple[float, float], Tuple[float, float, float], cadquery.occ_impl.geom.Vector, NoneType] = None, combine: Union[bool, Literal['cut', 'a', 's']] = True, clean: bool = True) -> ~T",
+    "description": "Use all un-revolved wires in the parent chain to create a solid."
+  },
+  {
+    "class": "Workplane",
+    "name": "rotate",
+    "signature": "(self: ~T, axisStartPoint: Union[Tuple[float, float], Tuple[float, float, float], cadquery.occ_impl.geom.Vector], axisEndPoint: Union[Tuple[float, float], Tuple[float, float, float], cadquery.occ_impl.geom.Vector], angleDegrees: float) -> ~T",
+    "description": "Returns a copy of all of the items on the stack rotated through and angle around the axis"
+  },
+  {
+    "class": "Workplane",
+    "name": "rotateAboutCenter",
+    "signature": "(self: ~T, axisEndPoint: Union[Tuple[float, float], Tuple[float, float, float], cadquery.occ_impl.geom.Vector], angleDegrees: float) -> ~T",
+    "description": "Rotates all items on the stack by the specified angle, about the specified axis"
+  },
+  {
+    "class": "Workplane",
+    "name": "sagittaArc",
+    "signature": "(self: ~T, endPoint: Union[Tuple[float, float], Tuple[float, float, float], cadquery.occ_impl.geom.Vector], sag: float, forConstruction: bool = False) -> ~T",
+    "description": "Draw an arc from the current point to endPoint with an arc defined by the sag (sagitta)."
+  },
+  {
+    "class": "Workplane",
+    "name": "section",
+    "signature": "(self: ~T, height: float = 0.0) -> ~T",
+    "description": "Slices current solid at the given height."
+  },
+  {
+    "class": "Workplane",
+    "name": "shell",
+    "signature": "(self: ~T, thickness: float, kind: Literal['arc', 'intersection'] = 'arc') -> ~T",
+    "description": "Remove the selected faces to create a shell of the specified thickness."
+  },
+  {
+    "class": "Workplane",
+    "name": "shells",
+    "signature": "(self: ~T, selector: Union[str, cadquery.selectors.Selector, NoneType] = None, tag: Optional[str] = None) -> ~T",
+    "description": "Select the shells of objects on the stack, optionally filtering the selection. If there are"
+  },
+  {
+    "class": "Workplane",
+    "name": "siblings",
+    "signature": "(self: ~T, kind: Literal['Vertex', 'Edge', 'Wire', 'Face', 'Shell', 'Solid', 'CompSolid', 'Compound'], level: int = 1, tag: Optional[str] = None) -> ~T",
+    "description": "Select topological siblings."
+  },
+  {
+    "class": "Workplane",
+    "name": "size",
+    "signature": "(self) -> int",
+    "description": "Return the number of objects currently on the stack"
+  },
+  {
+    "class": "Workplane",
+    "name": "sketch",
+    "signature": "(self: ~T) -> cadquery.sketch.Sketch",
+    "description": "Initialize and return a sketch"
+  },
+  {
+    "class": "Workplane",
+    "name": "slot2D",
+    "signature": "(self: ~T, length: float, diameter: float, angle: float = 0) -> ~T",
+    "description": "Creates a rounded slot for each point on the stack."
+  },
+  {
+    "class": "Workplane",
+    "name": "solids",
+    "signature": "(self: ~T, selector: Union[str, cadquery.selectors.Selector, NoneType] = None, tag: Optional[str] = None) -> ~T",
+    "description": "Select the solids of objects on the stack, optionally filtering the selection. If there are"
+  },
+  {
+    "class": "Workplane",
+    "name": "sphere",
+    "signature": "(self: ~T, radius: float, direct: Union[Tuple[float, float], Tuple[float, float, float], cadquery.occ_impl.geom.Vector] = (0, 0, 1), angle1: float = -90, angle2: float = 90, angle3: float = 360, centered: Union[bool, Tuple[bool, bool, bool]] = True, combine: Union[bool, Literal['cut', 'a', 's']] = True, clean: bool = True) -> ~T",
+    "description": "Returns a 3D sphere with the specified radius for each point on the stack."
+  },
+  {
+    "class": "Workplane",
+    "name": "spline",
+    "signature": "(self: ~T, listOfXYTuple: Iterable[Union[Tuple[float, float], Tuple[float, float, float], cadquery.occ_impl.geom.Vector]], tangents: Optional[Sequence[Union[Tuple[float, float], Tuple[float, float, float], cadquery.occ_impl.geom.Vector]]] = None, periodic: bool = False, parameters: Optional[Sequence[float]] = None, scale: bool = True, tol: Optional[float] = None, forConstruction: bool = False, includeCurrent: bool = False, makeWire: bool = False) -> ~T",
+    "description": "Create a spline interpolated through the provided points (2D or 3D)."
+  },
+  {
+    "class": "Workplane",
+    "name": "splineApprox",
+    "signature": "(self: ~T, points: Iterable[Union[Tuple[float, float], Tuple[float, float, float], cadquery.occ_impl.geom.Vector]], tol: Optional[float] = 1e-06, minDeg: int = 1, maxDeg: int = 6, smoothing: Optional[Tuple[float, float, float]] = (1, 1, 1), forConstruction: bool = False, includeCurrent: bool = False, makeWire: bool = False) -> ~T",
+    "description": "Create a spline interpolated through the provided points (2D or 3D)."
+  },
+  {
+    "class": "Workplane",
+    "name": "split",
+    "signature": "(self: ~T, *args, **kwargs) -> ~T",
+    "description": "Splits a solid on the stack into two parts, optionally keeping the separate parts."
+  },
+  {
+    "class": "Workplane",
+    "name": "sweep",
+    "signature": "(self: ~T, path: Union[ForwardRef('Workplane'), cadquery.occ_impl.shapes.Wire, cadquery.occ_impl.shapes.Edge], multisection: bool = False, sweepAlongWires: Optional[bool] = None, makeSolid: bool = True, isFrenet: bool = False, combine: Union[bool, Literal['cut', 'a', 's']] = True, clean: bool = True, transition: Literal['right', 'round', 'transformed'] = 'right', normal: Union[Tuple[float, float], Tuple[float, float, float], cadquery.occ_impl.geom.Vector, NoneType] = None, auxSpine: Optional[ForwardRef('Workplane')] = None) -> ~T",
+    "description": "Use all un-extruded wires in the parent chain to create a swept solid."
+  },
+  {
+    "class": "Workplane",
+    "name": "tag",
+    "signature": "(self: ~T, name: str) -> ~T",
+    "description": "Tags the current CQ object for later reference."
+  },
+  {
+    "class": "Workplane",
+    "name": "tangentArcPoint",
+    "signature": "(self: ~T, endpoint: Union[Tuple[float, float], Tuple[float, float, float], cadquery.occ_impl.geom.Vector], forConstruction: bool = False, relative: bool = True) -> ~T",
+    "description": "Draw an arc as a tangent from the end of the current edge to endpoint."
+  },
+  {
+    "class": "Workplane",
+    "name": "text",
+    "signature": "(self: ~T, txt: str, fontsize: float, distance: float, cut: bool = True, combine: Union[bool, Literal['cut', 'a', 's']] = False, clean: bool = True, font: str = 'Arial', fontPath: Optional[str] = None, kind: Literal['regular', 'bold', 'italic'] = 'regular', halign: Literal['center', 'left', 'right'] = 'center', valign: Literal['center', 'top', 'bottom'] = 'center') -> ~T",
+    "description": "Returns a 3D text."
+  },
+  {
+    "class": "Workplane",
+    "name": "threePointArc",
+    "signature": "(self: ~T, point1: Union[Tuple[float, float], Tuple[float, float, float], cadquery.occ_impl.geom.Vector], point2: Union[Tuple[float, float], Tuple[float, float, float], cadquery.occ_impl.geom.Vector], forConstruction: bool = False) -> ~T",
+    "description": "Draw an arc from the current point, through point1, and ending at point2"
+  },
+  {
+    "class": "Workplane",
+    "name": "toOCC",
+    "signature": "(self) -> Any",
+    "description": "Directly returns the wrapped OCCT object."
+  },
+  {
+    "class": "Workplane",
+    "name": "toPending",
+    "signature": "(self: ~T) -> ~T",
+    "description": "Adds wires/edges to pendingWires/pendingEdges."
+  },
+  {
+    "class": "Workplane",
+    "name": "toSvg",
+    "signature": "(self, opts: Any = None) -> str",
+    "description": "Returns svg text that represents the first item on the stack."
+  },
+  {
+    "class": "Workplane",
+    "name": "transformed",
+    "signature": "(self: ~T, rotate: Union[Tuple[float, float], Tuple[float, float, float], cadquery.occ_impl.geom.Vector] = (0, 0, 0), offset: Union[Tuple[float, float], Tuple[float, float, float], cadquery.occ_impl.geom.Vector] = (0, 0, 0)) -> ~T",
+    "description": "Create a new workplane based on the current one."
+  },
+  {
+    "class": "Workplane",
+    "name": "translate",
+    "signature": "(self: ~T, vec: Union[Tuple[float, float], Tuple[float, float, float], cadquery.occ_impl.geom.Vector]) -> ~T",
+    "description": "Returns a copy of all of the items on the stack moved by the specified translation vector."
+  },
+  {
+    "class": "Workplane",
+    "name": "twistExtrude",
+    "signature": "(self: ~T, distance: float, angleDegrees: float, combine: Union[bool, Literal['cut', 'a', 's']] = True, clean: bool = True) -> ~T",
+    "description": "Extrudes a wire in the direction normal to the plane, but also twists by the specified"
+  },
+  {
+    "class": "Workplane",
+    "name": "union",
+    "signature": "(self: ~T, toUnion: Union[ForwardRef('Workplane'), cadquery.occ_impl.shapes.Solid, cadquery.occ_impl.shapes.Compound, NoneType] = None, clean: bool = True, glue: bool = False, tol: Optional[float] = None) -> ~T",
+    "description": "Unions all of the items on the stack of toUnion with the current solid."
+  },
+  {
+    "class": "Workplane",
+    "name": "vLine",
+    "signature": "(self: ~T, distance: float, forConstruction: bool = False) -> ~T",
+    "description": "Make a vertical line from the current point the provided distance"
+  },
+  {
+    "class": "Workplane",
+    "name": "vLineTo",
+    "signature": "(self: ~T, yCoord: float, forConstruction: bool = False) -> ~T",
+    "description": "Make a vertical line from the current point to the provided y coordinate."
+  },
+  {
+    "class": "Workplane",
+    "name": "val",
+    "signature": "(self) -> Union[cadquery.occ_impl.geom.Vector, cadquery.occ_impl.geom.Location, cadquery.occ_impl.shapes.Shape, cadquery.sketch.Sketch]",
+    "description": "Return the first value on the stack. If no value is present, current plane origin is returned."
+  },
+  {
+    "class": "Workplane",
+    "name": "vals",
+    "signature": "(self) -> List[Union[cadquery.occ_impl.geom.Vector, cadquery.occ_impl.geom.Location, cadquery.occ_impl.shapes.Shape, cadquery.sketch.Sketch]]",
+    "description": "get the values in the current list"
+  },
+  {
+    "class": "Workplane",
+    "name": "vertices",
+    "signature": "(self: ~T, selector: Union[str, cadquery.selectors.Selector, NoneType] = None, tag: Optional[str] = None) -> ~T",
+    "description": "Select the vertices of objects on the stack, optionally filtering the selection. If there"
+  },
+  {
+    "class": "Workplane",
+    "name": "wedge",
+    "signature": "(self: ~T, dx: float, dy: float, dz: float, xmin: float, zmin: float, xmax: float, zmax: float, pnt: Union[Tuple[float, float], Tuple[float, float, float], cadquery.occ_impl.geom.Vector] = Vector: (0.0, 0.0, 0.0), dir: Union[Tuple[float, float], Tuple[float, float, float], cadquery.occ_impl.geom.Vector] = Vector: (0.0, 0.0, 1.0), centered: Union[bool, Tuple[bool, bool, bool]] = True, combine: Union[bool, Literal['cut', 'a', 's']] = True, clean: bool = True) -> ~T",
+    "description": "Returns a 3D wedge with the specified dimensions for each point on the stack."
+  },
+  {
+    "class": "Workplane",
+    "name": "wire",
+    "signature": "(self: ~T, forConstruction: bool = False) -> ~T",
+    "description": "Returns a CQ object with all pending edges connected into a wire."
+  },
+  {
+    "class": "Workplane",
+    "name": "wires",
+    "signature": "(self: ~T, selector: Union[str, cadquery.selectors.Selector, NoneType] = None, tag: Optional[str] = None) -> ~T",
+    "description": "Select the wires of objects on the stack, optionally filtering the selection. If there are"
+  },
+  {
+    "class": "Workplane",
+    "name": "workplane",
+    "signature": "(self: ~T, offset: float = 0.0, invert: bool = False, centerOption: Literal['CenterOfMass', 'ProjectedOrigin', 'CenterOfBoundBox'] = 'ProjectedOrigin', origin: Union[Tuple[float, float], Tuple[float, float, float], cadquery.occ_impl.geom.Vector, NoneType] = None) -> ~T",
+    "description": "Creates a new 2D workplane, located relative to the first face on the stack."
+  },
+  {
+    "class": "Workplane",
+    "name": "workplaneFromTagged",
+    "signature": "(self, name: str) -> 'Workplane'",
+    "description": "Copies the workplane from a tagged parent."
+  },
+  {
+    "name": "exporters.cast",
+    "signature": "(typ, val)",
+    "description": "Cast a value to a type."
+  },
+  {
+    "name": "exporters.export",
+    "signature": "(w: Union[cadquery.occ_impl.shapes.Shape, cadquery.cq.Workplane], fname: str, exportType: Optional[Literal['STL', 'STEP', 'AMF', 'SVG', 'TJS', 'DXF', 'VRML', 'VTP', '3MF']] = None, tolerance: float = 0.1, angularTolerance: float = 0.1, opt: Optional[Dict[str, Any]] = None)",
+    "description": "Export Workplane or Shape to file. Multiple entities are converted to compound."
+  },
+  {
+    "name": "exporters.exportDXF",
+    "signature": "(w: cadquery.cq.Workplane, fname: str, approx: Optional[Literal['spline', 'arc']] = None, tolerance: float = 0.001, *, doc_units: int = 4) -> None",
+    "description": "Export Workplane content to DXF. Works with 2D sections."
+  },
+  {
+    "name": "exporters.exportShape",
+    "signature": "(w: Union[cadquery.occ_impl.shapes.Shape, cadquery.cq.Workplane], exportType: Literal['STL', 'STEP', 'AMF', 'SVG', 'TJS', 'DXF', 'VRML', 'VTP', '3MF'], fileLike: <class 'IO'>, tolerance: float = 0.1, angularTolerance: float = 0.1)",
+    "description": ":param shape:  the shape to export. it can be a shape object, or a cadquery object. If a cadquery"
+  },
+  {
+    "name": "exporters.exportVTP",
+    "signature": "(shape: cadquery.occ_impl.shapes.Shape, fname: str, tolerance: float = 0.1, angularTolerance: float = 0.1)",
+    "description": ""
+  },
+  {
+    "name": "exporters.getSVG",
+    "signature": "(shape, opts=None)",
+    "description": "Export a shape to SVG text."
+  },
+  {
+    "name": "exporters.readAndDeleteFile",
+    "signature": "(fileName)",
+    "description": "Read data from file provided, and delete it when done"
+  },
+  {
+    "name": "exporters.toCompound",
+    "signature": "(shape: cadquery.cq.Workplane) -> cadquery.occ_impl.shapes.Compound",
+    "description": ""
+  },
+  {
+    "name": "exporters.toString",
+    "signature": "(shape, exportType, tolerance=0.1, angularTolerance=0.05)",
+    "description": ""
+  },
+  {
+    "class": "Assembly",
+    "name": "add",
+    "signature": "(self, arg, **kwargs)",
+    "description": "Add a subassembly to the current assembly."
+  },
+  {
+    "class": "Assembly",
+    "name": "constrain",
+    "signature": "(self, *args, param=None)",
+    "description": "Define a new constraint."
+  },
+  {
+    "class": "Assembly",
+    "name": "load",
+    "signature": "(path: str) -> 'Assembly'",
+    "description": ""
+  },
+  {
+    "class": "Assembly",
+    "name": "save",
+    "signature": "(self, path: str, exportType: Optional[Literal['STEP', 'XML', 'GLTF', 'VTKJS', 'VRML', 'STL']] = None, mode: Literal['default', 'fused'] = 'default', tolerance: float = 0.1, angularTolerance: float = 0.1, **kwargs) -> 'Assembly'",
+    "description": "Save assembly to a file."
+  },
+  {
+    "class": "Assembly",
+    "name": "solve",
+    "signature": "(self, verbosity: int = 0) -> 'Assembly'",
+    "description": "Solve the constraints."
+  },
+  {
+    "class": "Assembly",
+    "name": "toCompound",
+    "signature": "(self) -> cadquery.occ_impl.shapes.Compound",
+    "description": "Returns a Compound made from this Assembly (including all children) with the"
+  },
+  {
+    "class": "Assembly",
+    "name": "traverse",
+    "signature": "(self) -> Iterator[Tuple[str, ForwardRef('Assembly')]]",
+    "description": "Yield (name, child) pairs in a bottom-up manner"
+  },
+  {
+    "class": "Sketch",
+    "name": "assemble",
+    "signature": "(self: ~T, mode: Literal['a', 's', 'i', 'c'] = 'a', tag: Optional[str] = None) -> ~T",
+    "description": "Assemble edges into faces."
+  },
+  {
+    "class": "Sketch",
+    "name": "chamfer",
+    "signature": "(self: ~T, d: Union[int, float]) -> ~T",
+    "description": "Add a chamfer based on current selection."
+  },
+  {
+    "class": "Sketch",
+    "name": "circle",
+    "signature": "(self: ~T, r: Union[int, float], mode: Literal['a', 's', 'i', 'c'] = 'a', tag: Optional[str] = None) -> ~T",
+    "description": "Construct a circular face."
+  },
+  {
+    "class": "Sketch",
+    "name": "clean",
+    "signature": "(self: ~T) -> ~T",
+    "description": "Remove internal wires."
+  },
+  {
+    "class": "Sketch",
+    "name": "close",
+    "signature": "(self: ~T, tag: Optional[str] = None) -> ~T",
+    "description": "Connect last edge to the first one."
+  },
+  {
+    "class": "Sketch",
+    "name": "copy",
+    "signature": "(self: ~T) -> ~T",
+    "description": "Create a partial copy of the sketch."
+  },
+  {
+    "class": "Sketch",
+    "name": "delete",
+    "signature": "(self: ~T) -> ~T",
+    "description": "Delete selected object."
+  },
+  {
+    "class": "Sketch",
+    "name": "distribute",
+    "signature": "(self: ~T, n: int, start: Union[int, float] = 0, stop: Union[int, float] = 1, rotate: bool = True) -> ~T",
+    "description": "Distribute locations along selected edges or wires."
+  },
+  {
+    "class": "Sketch",
+    "name": "each",
+    "signature": "(self: ~T, callback: Callable[[cadquery.occ_impl.geom.Location], Union[cadquery.occ_impl.shapes.Face, ForwardRef('Sketch'), cadquery.occ_impl.shapes.Compound]], mode: Literal['a', 's', 'i', 'c'] = 'a', tag: Optional[str] = None, ignore_selection: bool = False) -> ~T",
+    "description": "Apply a callback on all applicable entities."
+  },
+  {
+    "class": "Sketch",
+    "name": "edge",
+    "signature": "(self: ~T, val: cadquery.occ_impl.shapes.Edge, tag: Optional[str] = None, forConstruction: bool = False) -> ~T",
+    "description": "Add an edge to the sketch."
+  },
+  {
+    "class": "Sketch",
+    "name": "edges",
+    "signature": "(self: ~T, s: Union[str, cadquery.selectors.Selector, NoneType] = None, tag: Optional[str] = None) -> ~T",
+    "description": "Select edges."
+  },
+  {
+    "class": "Sketch",
+    "name": "ellipse",
+    "signature": "(self: ~T, a1: Union[int, float], a2: Union[int, float], angle: Union[int, float] = 0, mode: Literal['a', 's', 'i', 'c'] = 'a', tag: Optional[str] = None) -> ~T",
+    "description": "Construct an elliptical face."
+  },
+  {
+    "class": "Sketch",
+    "name": "face",
+    "signature": "(self: ~T, b: Union[cadquery.occ_impl.shapes.Wire, Iterable[cadquery.occ_impl.shapes.Edge], cadquery.occ_impl.shapes.Compound, ~T], angle: Union[int, float] = 0, mode: Literal['a', 's', 'i', 'c'] = 'a', tag: Optional[str] = None, ignore_selection: bool = False) -> ~T",
+    "description": "Construct a face from a wire or edges."
+  },
+  {
+    "class": "Sketch",
+    "name": "faces",
+    "signature": "(self: ~T, s: Union[str, cadquery.selectors.Selector, NoneType] = None, tag: Optional[str] = None) -> ~T",
+    "description": "Select faces."
+  },
+  {
+    "class": "Sketch",
+    "name": "fillet",
+    "signature": "(self: ~T, d: Union[int, float]) -> ~T",
+    "description": "Add a fillet based on current selection."
+  },
+  {
+    "class": "Sketch",
+    "name": "finalize",
+    "signature": "(self) -> Any",
+    "description": "Finish sketch construction and return the parent."
+  },
+  {
+    "class": "Sketch",
+    "name": "hull",
+    "signature": "(self: ~T, mode: Literal['a', 's', 'i', 'c'] = 'a', tag: Optional[str] = None) -> ~T",
+    "description": "Generate a convex hull from current selection or all objects."
+  },
+  {
+    "class": "Sketch",
+    "name": "importDXF",
+    "signature": "(self: ~T, filename: str, tol: float = 1e-06, exclude: List[str] = [], include: List[str] = [], angle: Union[int, float] = 0, mode: Literal['a', 's', 'i', 'c'] = 'a', tag: Optional[str] = None) -> ~T",
+    "description": "Import a DXF file and construct face(s)"
+  },
+  {
+    "class": "Sketch",
+    "name": "located",
+    "signature": "(self: ~T, loc: cadquery.occ_impl.geom.Location) -> ~T",
+    "description": "Create a partial copy of the sketch with a new location."
+  },
+  {
+    "class": "Sketch",
+    "name": "moved",
+    "signature": "(self: ~T, loc: cadquery.occ_impl.geom.Location) -> ~T",
+    "description": "Create a partial copy of the sketch with moved _faces."
+  },
+  {
+    "class": "Sketch",
+    "name": "offset",
+    "signature": "(self: ~T, d: Union[int, float], mode: Literal['a', 's', 'i', 'c'] = 'a', tag: Optional[str] = None) -> ~T",
+    "description": "Offset selected wires or edges."
+  },
+  {
+    "class": "Sketch",
+    "name": "parray",
+    "signature": "(self: ~T, r: Union[int, float], a1: Union[int, float], da: Union[int, float], n: int, rotate: bool = True) -> ~T",
+    "description": "Generate a polar array of locations."
+  },
+  {
+    "class": "Sketch",
+    "name": "polygon",
+    "signature": "(self: ~T, pts: Iterable[Union[cadquery.occ_impl.geom.Vector, Tuple[Union[int, float], Union[int, float]]]], angle: Union[int, float] = 0, mode: Literal['a', 's', 'i', 'c'] = 'a', tag: Optional[str] = None) -> ~T",
+    "description": "Construct a polygonal face."
+  },
+  {
+    "class": "Sketch",
+    "name": "push",
+    "signature": "(self: ~T, locs: Iterable[Union[cadquery.occ_impl.geom.Location, cadquery.occ_impl.geom.Vector, Tuple[Union[int, float], Union[int, float]]]], tag: Optional[str] = None) -> ~T",
+    "description": "Set current selection to given locations or points."
+  },
+  {
+    "class": "Sketch",
+    "name": "rarray",
+    "signature": "(self: ~T, xs: Union[int, float], ys: Union[int, float], nx: int, ny: int) -> ~T",
+    "description": "Generate a rectangular array of locations."
+  },
+  {
+    "class": "Sketch",
+    "name": "rect",
+    "signature": "(self: ~T, w: Union[int, float], h: Union[int, float], angle: Union[int, float] = 0, mode: Literal['a', 's', 'i', 'c'] = 'a', tag: Optional[str] = None) -> ~T",
+    "description": "Construct a rectangular face."
+  },
+  {
+    "class": "Sketch",
+    "name": "regularPolygon",
+    "signature": "(self: ~T, r: Union[int, float], n: int, angle: Union[int, float] = 0, mode: Literal['a', 's', 'i', 'c'] = 'a', tag: Optional[str] = None) -> ~T",
+    "description": "Construct a regular polygonal face."
+  },
+  {
+    "class": "Sketch",
+    "name": "reset",
+    "signature": "(self: ~T) -> ~T",
+    "description": "Reset current selection."
+  },
+  {
+    "class": "Sketch",
+    "name": "select",
+    "signature": "(self: ~T, *tags: str) -> ~T",
+    "description": "Select based on tags."
+  },
+  {
+    "class": "Sketch",
+    "name": "slot",
+    "signature": "(self: ~T, w: Union[int, float], h: Union[int, float], angle: Union[int, float] = 0, mode: Literal['a', 's', 'i', 'c'] = 'a', tag: Optional[str] = None) -> ~T",
+    "description": "Construct a slot-shaped face."
+  },
+  {
+    "class": "Sketch",
+    "name": "solve",
+    "signature": "(self: ~T) -> ~T",
+    "description": "Solve current constraints and update edge positions."
+  },
+  {
+    "class": "Sketch",
+    "name": "tag",
+    "signature": "(self: ~T, tag: str) -> ~T",
+    "description": "Tag current selection."
+  },
+  {
+    "class": "Sketch",
+    "name": "trapezoid",
+    "signature": "(self: ~T, w: Union[int, float], h: Union[int, float], a1: Union[int, float], a2: Optional[float] = None, angle: Union[int, float] = 0, mode: Literal['a', 's', 'i', 'c'] = 'a', tag: Optional[str] = None) -> ~T",
+    "description": "Construct a trapezoidal face."
+  },
+  {
+    "class": "Sketch",
+    "name": "val",
+    "signature": "(self: ~T) -> Union[cadquery.occ_impl.shapes.Shape, cadquery.occ_impl.geom.Location]",
+    "description": "Return the first selected item or Location()."
+  },
+  {
+    "class": "Sketch",
+    "name": "vals",
+    "signature": "(self: ~T) -> List[Union[cadquery.occ_impl.shapes.Shape, cadquery.occ_impl.geom.Location]]",
+    "description": "Return the list of selected items."
+  },
+  {
+    "class": "Sketch",
+    "name": "vertices",
+    "signature": "(self: ~T, s: Union[str, cadquery.selectors.Selector, NoneType] = None, tag: Optional[str] = None) -> ~T",
+    "description": "Select vertices."
+  },
+  {
+    "class": "Sketch",
+    "name": "wires",
+    "signature": "(self: ~T, s: Union[str, cadquery.selectors.Selector, NoneType] = None, tag: Optional[str] = None) -> ~T",
+    "description": "Select wires."
+  },
+  {
+    "class": "Solid",
+    "name": "Area",
+    "signature": "(self) -> float",
+    "description": ":returns: The surface area of all faces in this Shape"
+  },
+  {
+    "class": "Solid",
+    "name": "BoundingBox",
+    "signature": "(self, tolerance: Optional[float] = None) -> cadquery.occ_impl.geom.BoundBox",
+    "description": "Create a bounding box for this Shape."
+  },
+  {
+    "class": "Solid",
+    "name": "Center",
+    "signature": "(self) -> cadquery.occ_impl.geom.Vector",
+    "description": ":returns: The point of the center of mass of this Shape"
+  },
+  {
+    "class": "Solid",
+    "name": "CenterOfBoundBox",
+    "signature": "(self, tolerance: Optional[float] = None) -> cadquery.occ_impl.geom.Vector",
+    "description": ":param tolerance: Tolerance passed to the :py:meth:`BoundingBox` method"
+  },
+  {
+    "class": "Solid",
+    "name": "Closed",
+    "signature": "(self) -> bool",
+    "description": ":returns: The closedness flag"
+  },
+  {
+    "class": "Solid",
+    "name": "CombinedCenter",
+    "signature": "(objects: Iterable[ForwardRef('Shape')]) -> cadquery.occ_impl.geom.Vector",
+    "description": "Calculates the center of mass of multiple objects."
+  },
+  {
+    "class": "Solid",
+    "name": "CombinedCenterOfBoundBox",
+    "signature": "(objects: List[ForwardRef('Shape')]) -> cadquery.occ_impl.geom.Vector",
+    "description": "Calculates the center of a bounding box of multiple objects."
+  },
+  {
+    "class": "Solid",
+    "name": "CompSolids",
+    "signature": "(self) -> List[ForwardRef('CompSolid')]",
+    "description": ":returns: All the compsolids in this Shape"
+  },
+  {
+    "class": "Solid",
+    "name": "Compounds",
+    "signature": "(self) -> List[ForwardRef('Compound')]",
+    "description": ":returns: All the compounds in this Shape"
+  },
+  {
+    "class": "Solid",
+    "name": "Edges",
+    "signature": "(self) -> List[ForwardRef('Edge')]",
+    "description": ":returns: All the edges in this Shape"
+  },
+  {
+    "class": "Solid",
+    "name": "Faces",
+    "signature": "(self) -> List[ForwardRef('Face')]",
+    "description": ":returns: All the faces in this Shape"
+  },
+  {
+    "class": "Solid",
+    "name": "ShapeType",
+    "signature": "(self) -> Literal['Vertex', 'Edge', 'Wire', 'Face', 'Shell', 'Solid', 'CompSolid', 'Compound']",
+    "description": ""
+  },
+  {
+    "class": "Solid",
+    "name": "Shells",
+    "signature": "(self) -> List[ForwardRef('Shell')]",
+    "description": ":returns: All the shells in this Shape"
+  },
+  {
+    "class": "Solid",
+    "name": "Solids",
+    "signature": "(self) -> List[ForwardRef('Solid')]",
+    "description": ":returns: All the solids in this Shape"
+  },
+  {
+    "class": "Solid",
+    "name": "Vertices",
+    "signature": "(self) -> List[ForwardRef('Vertex')]",
+    "description": ":returns: All the vertices in this Shape"
+  },
+  {
+    "class": "Solid",
+    "name": "Volume",
+    "signature": "(self) -> float",
+    "description": ":returns: The volume of this Shape"
+  },
+  {
+    "class": "Solid",
+    "name": "Wires",
+    "signature": "(self) -> List[ForwardRef('Wire')]",
+    "description": ":returns: All the wires in this Shape"
+  },
+  {
+    "class": "Solid",
+    "name": "ancestors",
+    "signature": "(self, shape: 'Shape', kind: Literal['Vertex', 'Edge', 'Wire', 'Face', 'Shell', 'Solid', 'CompSolid', 'Compound']) -> 'Compound'",
+    "description": "Iterate over ancestors, i.e. shapes of same kind within shape that contain self."
+  },
+  {
+    "class": "Solid",
+    "name": "cast",
+    "signature": "(obj: OCP.TopoDS.TopoDS_Shape, forConstruction: bool = False) -> 'Shape'",
+    "description": "Returns the right type of wrapper, given a OCCT object"
+  },
+  {
+    "class": "Solid",
+    "name": "centerOfMass",
+    "signature": "(obj: 'Shape') -> cadquery.occ_impl.geom.Vector",
+    "description": "Calculates the center of 'mass' of an object."
+  },
+  {
+    "class": "Solid",
+    "name": "chamfer",
+    "signature": "(self: Any, length: float, length2: Optional[float], edgeList: Iterable[cadquery.occ_impl.shapes.Edge]) -> Any",
+    "description": "Chamfers the specified edges of this solid."
+  },
+  {
+    "class": "Solid",
+    "name": "clean",
+    "signature": "(self: ~T) -> ~T",
+    "description": "Experimental clean using ShapeUpgrade"
+  },
+  {
+    "class": "Solid",
+    "name": "computeMass",
+    "signature": "(obj: 'Shape') -> float",
+    "description": "Calculates the 'mass' of an object."
+  },
+  {
+    "class": "Solid",
+    "name": "copy",
+    "signature": "(self: ~T, mesh: bool = False) -> ~T",
+    "description": "Creates a new object that is a copy of this object."
+  },
+  {
+    "class": "Solid",
+    "name": "cut",
+    "signature": "(self, *toCut: 'Shape', tol: Optional[float] = None) -> 'Shape'",
+    "description": "Remove the positional arguments from this Shape."
+  },
+  {
+    "class": "Solid",
+    "name": "distance",
+    "signature": "(self, other: 'Shape') -> float",
+    "description": "Minimal distance between two shapes"
+  },
+  {
+    "class": "Solid",
+    "name": "distances",
+    "signature": "(self, *others: 'Shape') -> Iterator[float]",
+    "description": "Minimal distances to between self and other shapes"
+  },
+  {
+    "class": "Solid",
+    "name": "edges",
+    "signature": "(self, selector: Union[cadquery.selectors.Selector, str, NoneType] = None) -> 'Shape'",
+    "description": "Select edges."
+  },
+  {
+    "class": "Solid",
+    "name": "exportBrep",
+    "signature": "(self, f: Union[str, _io.BytesIO]) -> bool",
+    "description": "Export this shape to a BREP file"
+  },
+  {
+    "class": "Solid",
+    "name": "exportStep",
+    "signature": "(self, fileName: str, **kwargs) -> OCP.IFSelect.IFSelect_ReturnStatus",
+    "description": "Export this shape to a STEP file."
+  },
+  {
+    "class": "Solid",
+    "name": "exportStl",
+    "signature": "(self, fileName: str, tolerance: float = 0.001, angularTolerance: float = 0.1, ascii: bool = False, relative: bool = True, parallel: bool = True) -> bool",
+    "description": "Exports a shape to a specified STL file."
+  },
+  {
+    "class": "Solid",
+    "name": "extrudeLinear",
+    "signature": "(outerWire: cadquery.occ_impl.shapes.Wire, innerWires: List[cadquery.occ_impl.shapes.Wire], vecNormal: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]], taper: Union[float, int] = 0) -> 'Solid'",
+    "description": "Attempt to extrude the list of wires into a prismatic solid in the provided direction"
+  },
+  {
+    "class": "Solid",
+    "name": "extrudeLinearWithRotation",
+    "signature": "(outerWire: cadquery.occ_impl.shapes.Wire, innerWires: List[cadquery.occ_impl.shapes.Wire], vecCenter: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]], vecNormal: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]], angleDegrees: Union[float, int]) -> 'Solid'",
+    "description": "Creates a 'twisted prism' by extruding, while simultaneously rotating around the extrusion vector."
+  },
+  {
+    "class": "Solid",
+    "name": "faces",
+    "signature": "(self, selector: Union[cadquery.selectors.Selector, str, NoneType] = None) -> 'Shape'",
+    "description": "Select faces."
+  },
+  {
+    "class": "Solid",
+    "name": "facesIntersectedByLine",
+    "signature": "(self, point: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]], axis: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]], tol: float = 0.0001, direction: Optional[Literal['AlongAxis', 'Opposite']] = None)",
+    "description": "Computes the intersections between the provided line and the faces of this Shape"
+  },
+  {
+    "class": "Solid",
+    "name": "fillet",
+    "signature": "(self: Any, radius: float, edgeList: Iterable[cadquery.occ_impl.shapes.Edge]) -> Any",
+    "description": "Fillets the specified edges of this solid."
+  },
+  {
+    "class": "Solid",
+    "name": "fix",
+    "signature": "(self: ~T) -> ~T",
+    "description": "Try to fix shape if not valid"
+  },
+  {
+    "class": "Solid",
+    "name": "fuse",
+    "signature": "(self, *toFuse: 'Shape', glue: bool = False, tol: Optional[float] = None) -> 'Shape'",
+    "description": "Fuse the positional arguments with this Shape."
+  },
+  {
+    "class": "Solid",
+    "name": "geomType",
+    "signature": "(self) -> Literal['Vertex', 'Wire', 'Shell', 'Solid', 'Compound', 'PLANE', 'CYLINDER', 'CONE', 'SPHERE', 'TORUS', 'BEZIER', 'BSPLINE', 'REVOLUTION', 'EXTRUSION', 'OFFSET', 'OTHER', 'LINE', 'CIRCLE', 'ELLIPSE', 'HYPERBOLA', 'PARABOLA']",
+    "description": "Gets the underlying geometry type."
+  },
+  {
+    "class": "Solid",
+    "name": "hashCode",
+    "signature": "(self) -> int",
+    "description": "Returns a hashed value denoting this shape. It is computed from the"
+  },
+  {
+    "class": "Solid",
+    "name": "importBrep",
+    "signature": "(f: Union[str, _io.BytesIO]) -> 'Shape'",
+    "description": "Import shape from a BREP file"
+  },
+  {
+    "class": "Solid",
+    "name": "interpPlate",
+    "signature": "(surf_edges, surf_pts, thickness, degree=3, nbPtsOnCur=15, nbIter=2, anisotropy=False, tol2d=1e-05, tol3d=0.0001, tolAng=0.01, tolCurv=0.1, maxDeg=8, maxSegments=9) -> Union[ForwardRef('Solid'), cadquery.occ_impl.shapes.Face]",
+    "description": "Returns a plate surface that is 'thickness' thick, enclosed by 'surf_edge_pts' points, and going through 'surf_pts' points."
+  },
+  {
+    "class": "Solid",
+    "name": "intersect",
+    "signature": "(self, *toIntersect: 'Shape', tol: Optional[float] = None) -> 'Shape'",
+    "description": "Intersection of the positional arguments and this Shape."
+  },
+  {
+    "class": "Solid",
+    "name": "isEqual",
+    "signature": "(self, other: 'Shape') -> bool",
+    "description": "Returns True if two shapes are equal, i.e. if they share the same"
+  },
+  {
+    "class": "Solid",
+    "name": "isInside",
+    "signature": "(self: cadquery.occ_impl.shapes.ShapeProtocol, point: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]], tolerance: float = 1e-06) -> bool",
+    "description": "Returns whether or not the point is inside a solid or compound"
+  },
+  {
+    "class": "Solid",
+    "name": "isNull",
+    "signature": "(self) -> bool",
+    "description": "Returns true if this shape is null. In other words, it references no"
+  },
+  {
+    "class": "Solid",
+    "name": "isSame",
+    "signature": "(self, other: 'Shape') -> bool",
+    "description": "Returns True if other and this shape are same, i.e. if they share the"
+  },
+  {
+    "class": "Solid",
+    "name": "isSolid",
+    "signature": "(obj: cadquery.occ_impl.shapes.Shape) -> bool",
+    "description": "Returns true if the object is a solid, false otherwise"
+  },
+  {
+    "class": "Solid",
+    "name": "isValid",
+    "signature": "(self) -> bool",
+    "description": "Returns True if no defect is detected on the shape S or any of its"
+  },
+  {
+    "class": "Solid",
+    "name": "locate",
+    "signature": "(self: ~T, loc: cadquery.occ_impl.geom.Location) -> ~T",
+    "description": "Apply a location in absolute sense to self"
+  },
+  {
+    "class": "Solid",
+    "name": "located",
+    "signature": "(self: ~T, loc: cadquery.occ_impl.geom.Location) -> ~T",
+    "description": "Apply a location in absolute sense to a copy of self"
+  },
+  {
+    "class": "Solid",
+    "name": "location",
+    "signature": "(self) -> cadquery.occ_impl.geom.Location",
+    "description": "Return the current location"
+  },
+  {
+    "class": "Solid",
+    "name": "makeBox",
+    "signature": "(length: float, width: float, height: float, pnt: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]] = Vector: (0.0, 0.0, 0.0), dir: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]] = Vector: (0.0, 0.0, 1.0)) -> 'Solid'",
+    "description": "makeBox(length,width,height,[pnt,dir]) -- Make a box located in pnt with the dimensions (length,width,height)"
+  },
+  {
+    "class": "Solid",
+    "name": "makeCone",
+    "signature": "(radius1: float, radius2: float, height: float, pnt: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]] = Vector: (0.0, 0.0, 0.0), dir: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]] = Vector: (0.0, 0.0, 1.0), angleDegrees: float = 360) -> 'Solid'",
+    "description": "Make a cone with given radii and height"
+  },
+  {
+    "class": "Solid",
+    "name": "makeCylinder",
+    "signature": "(radius: float, height: float, pnt: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]] = Vector: (0.0, 0.0, 0.0), dir: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]] = Vector: (0.0, 0.0, 1.0), angleDegrees: float = 360) -> 'Solid'",
+    "description": "makeCylinder(radius,height,[pnt,dir,angle]) --"
+  },
+  {
+    "class": "Solid",
+    "name": "makeLoft",
+    "signature": "(listOfWire: List[cadquery.occ_impl.shapes.Wire], ruled: bool = False) -> 'Solid'",
+    "description": "makes a loft from a list of wires"
+  },
+  {
+    "class": "Solid",
+    "name": "makeSolid",
+    "signature": "(shell: cadquery.occ_impl.shapes.Shell) -> 'Solid'",
+    "description": "Makes a solid from a single shell."
+  },
+  {
+    "class": "Solid",
+    "name": "makeSphere",
+    "signature": "(radius: float, pnt: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]] = Vector: (0.0, 0.0, 0.0), dir: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]] = Vector: (0.0, 0.0, 1.0), angleDegrees1: float = 0, angleDegrees2: float = 90, angleDegrees3: float = 360) -> 'Shape'",
+    "description": "Make a sphere with a given radius"
+  },
+  {
+    "class": "Solid",
+    "name": "makeTorus",
+    "signature": "(radius1: float, radius2: float, pnt: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]] = Vector: (0.0, 0.0, 0.0), dir: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]] = Vector: (0.0, 0.0, 1.0), angleDegrees1: float = 0, angleDegrees2: float = 360) -> 'Solid'",
+    "description": "makeTorus(radius1,radius2,[pnt,dir,angle1,angle2,angle]) --"
+  },
+  {
+    "class": "Solid",
+    "name": "makeWedge",
+    "signature": "(dx: float, dy: float, dz: float, xmin: float, zmin: float, xmax: float, zmax: float, pnt: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]] = Vector: (0.0, 0.0, 0.0), dir: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]] = Vector: (0.0, 0.0, 1.0)) -> 'Solid'",
+    "description": "Make a wedge located in pnt"
+  },
+  {
+    "class": "Solid",
+    "name": "matrixOfInertia",
+    "signature": "(obj: 'Shape') -> List[List[float]]",
+    "description": "Calculates the matrix of inertia of an object."
+  },
+  {
+    "class": "Solid",
+    "name": "mesh",
+    "signature": "(self, tolerance: float, angularTolerance: float = 0.1)",
+    "description": "Generate triangulation if none exists."
+  },
+  {
+    "class": "Solid",
+    "name": "mirror",
+    "signature": "(self, mirrorPlane: Union[Literal['XY', 'YX', 'XZ', 'ZX', 'YZ', 'ZY'], ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]] = 'XY', basePointVector: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]] = (0, 0, 0)) -> 'Shape'",
+    "description": "Applies a mirror transform to this Shape. Does not duplicate objects"
+  },
+  {
+    "class": "Solid",
+    "name": "move",
+    "signature": "(self: ~T, loc: cadquery.occ_impl.geom.Location) -> ~T",
+    "description": "Apply a location in relative sense (i.e. update current location) to self"
+  },
+  {
+    "class": "Solid",
+    "name": "moved",
+    "signature": "(self: ~T, loc: cadquery.occ_impl.geom.Location) -> ~T",
+    "description": "Apply a location in relative sense (i.e. update current location) to a copy of self"
+  },
+  {
+    "class": "Solid",
+    "name": "revolve",
+    "signature": "(outerWire: cadquery.occ_impl.shapes.Wire, innerWires: List[cadquery.occ_impl.shapes.Wire], angleDegrees: Union[float, int], axisStart: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]], axisEnd: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]]) -> 'Solid'",
+    "description": "Attempt to revolve the list of wires into a solid in the provided direction"
+  },
+  {
+    "class": "Solid",
+    "name": "rotate",
+    "signature": "(self: ~T, startVector: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]], endVector: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]], angleDegrees: float) -> ~T",
+    "description": "Rotates a shape around an axis."
+  },
+  {
+    "class": "Solid",
+    "name": "scale",
+    "signature": "(self, factor: float) -> 'Shape'",
+    "description": "Scales this shape through a transformation."
+  },
+  {
+    "class": "Solid",
+    "name": "shell",
+    "signature": "(self: Any, faceList: Optional[Iterable[cadquery.occ_impl.shapes.Face]], thickness: float, tolerance: float = 0.0001, kind: Literal['arc', 'intersection'] = 'arc') -> Any",
+    "description": "Make a shelled solid of self."
+  },
+  {
+    "class": "Solid",
+    "name": "shells",
+    "signature": "(self, selector: Union[cadquery.selectors.Selector, str, NoneType] = None) -> 'Shape'",
+    "description": "Select shells."
+  },
+  {
+    "class": "Solid",
+    "name": "siblings",
+    "signature": "(self, shape: 'Shape', kind: Literal['Vertex', 'Edge', 'Wire', 'Face', 'Shell', 'Solid', 'CompSolid', 'Compound'], level: int = 1) -> 'Compound'",
+    "description": "Iterate over siblings, i.e. shapes within shape that share subshapes of kind with self."
+  },
+  {
+    "class": "Solid",
+    "name": "solids",
+    "signature": "(self, selector: Union[cadquery.selectors.Selector, str, NoneType] = None) -> 'Shape'",
+    "description": "Select solids."
+  },
+  {
+    "class": "Solid",
+    "name": "split",
+    "signature": "(self, *splitters: 'Shape') -> 'Shape'",
+    "description": "Split this shape with the positional arguments."
+  },
+  {
+    "class": "Solid",
+    "name": "sweep",
+    "signature": "(outerWire: cadquery.occ_impl.shapes.Wire, innerWires: List[cadquery.occ_impl.shapes.Wire], path: Union[cadquery.occ_impl.shapes.Wire, cadquery.occ_impl.shapes.Edge], makeSolid: bool = True, isFrenet: bool = False, mode: Union[cadquery.occ_impl.geom.Vector, cadquery.occ_impl.shapes.Wire, cadquery.occ_impl.shapes.Edge, NoneType] = None, transitionMode: Literal['transformed', 'round', 'right'] = 'transformed') -> 'Shape'",
+    "description": "sweep(cls, outerWire: cadquery.occ_impl.shapes.Wire, innerWires: List[cadquery.occ_impl.shapes.Wire], path: Union[cadquery.occ_impl.shapes.Wire, cadquery.occ_impl.shapes.Edge], makeSolid: bool = True, isFrenet: bool = False, mode: Union[cadquery.occ_impl.geom.Vector, cadquery.occ_impl.shapes.Wire, cadquery.occ_impl.shapes.Edge, NoneType] = None, transitionMode: Literal['transformed', 'round', 'right'] = 'transformed') -> 'Shape'"
+  },
+  {
+    "class": "Solid",
+    "name": "sweep_multi",
+    "signature": "(profiles: Iterable[Union[cadquery.occ_impl.shapes.Wire, cadquery.occ_impl.shapes.Face]], path: Union[cadquery.occ_impl.shapes.Wire, cadquery.occ_impl.shapes.Edge], makeSolid: bool = True, isFrenet: bool = False, mode: Union[cadquery.occ_impl.geom.Vector, cadquery.occ_impl.shapes.Wire, cadquery.occ_impl.shapes.Edge, NoneType] = None) -> 'Solid'",
+    "description": "Multi section sweep. Only single outer profile per section is allowed."
+  },
+  {
+    "class": "Solid",
+    "name": "tessellate",
+    "signature": "(self, tolerance: float, angularTolerance: float = 0.1) -> Tuple[List[cadquery.occ_impl.geom.Vector], List[Tuple[int, int, int]]]",
+    "description": ""
+  },
+  {
+    "class": "Solid",
+    "name": "toSplines",
+    "signature": "(self: ~T, degree: int = 3, tolerance: float = 0.001, nurbs: bool = False) -> ~T",
+    "description": "Approximate shape with b-splines of the specified degree."
+  },
+  {
+    "class": "Solid",
+    "name": "toVtkPolyData",
+    "signature": "(self, tolerance: Optional[float] = None, angularTolerance: Optional[float] = None, normals: bool = False) -> vtkmodules.vtkCommonDataModel.vtkPolyData",
+    "description": "Convert shape to vtkPolyData"
+  },
+  {
+    "class": "Solid",
+    "name": "transformGeometry",
+    "signature": "(self, tMatrix: cadquery.occ_impl.geom.Matrix) -> 'Shape'",
+    "description": "Transforms this shape by tMatrix."
+  },
+  {
+    "class": "Solid",
+    "name": "transformShape",
+    "signature": "(self, tMatrix: cadquery.occ_impl.geom.Matrix) -> 'Shape'",
+    "description": "Transforms this Shape by tMatrix. Also see :py:meth:`transformGeometry`."
+  },
+  {
+    "class": "Solid",
+    "name": "translate",
+    "signature": "(self: ~T, vector: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]]) -> ~T",
+    "description": "Translates this shape through a transformation."
+  },
+  {
+    "class": "Solid",
+    "name": "vertices",
+    "signature": "(self, selector: Union[cadquery.selectors.Selector, str, NoneType] = None) -> 'Shape'",
+    "description": "Select vertices."
+  },
+  {
+    "class": "Solid",
+    "name": "wires",
+    "signature": "(self, selector: Union[cadquery.selectors.Selector, str, NoneType] = None) -> 'Shape'",
+    "description": "Select wires."
+  },
+  {
+    "class": "Face",
+    "name": "Area",
+    "signature": "(self) -> float",
+    "description": ":returns: The surface area of all faces in this Shape"
+  },
+  {
+    "class": "Face",
+    "name": "BoundingBox",
+    "signature": "(self, tolerance: Optional[float] = None) -> cadquery.occ_impl.geom.BoundBox",
+    "description": "Create a bounding box for this Shape."
+  },
+  {
+    "class": "Face",
+    "name": "Center",
+    "signature": "(self) -> cadquery.occ_impl.geom.Vector",
+    "description": ":returns: The point of the center of mass of this Shape"
+  },
+  {
+    "class": "Face",
+    "name": "CenterOfBoundBox",
+    "signature": "(self, tolerance: Optional[float] = None) -> cadquery.occ_impl.geom.Vector",
+    "description": ":param tolerance: Tolerance passed to the :py:meth:`BoundingBox` method"
+  },
+  {
+    "class": "Face",
+    "name": "Closed",
+    "signature": "(self) -> bool",
+    "description": ":returns: The closedness flag"
+  },
+  {
+    "class": "Face",
+    "name": "CombinedCenter",
+    "signature": "(objects: Iterable[ForwardRef('Shape')]) -> cadquery.occ_impl.geom.Vector",
+    "description": "Calculates the center of mass of multiple objects."
+  },
+  {
+    "class": "Face",
+    "name": "CombinedCenterOfBoundBox",
+    "signature": "(objects: List[ForwardRef('Shape')]) -> cadquery.occ_impl.geom.Vector",
+    "description": "Calculates the center of a bounding box of multiple objects."
+  },
+  {
+    "class": "Face",
+    "name": "CompSolids",
+    "signature": "(self) -> List[ForwardRef('CompSolid')]",
+    "description": ":returns: All the compsolids in this Shape"
+  },
+  {
+    "class": "Face",
+    "name": "Compounds",
+    "signature": "(self) -> List[ForwardRef('Compound')]",
+    "description": ":returns: All the compounds in this Shape"
+  },
+  {
+    "class": "Face",
+    "name": "Edges",
+    "signature": "(self) -> List[ForwardRef('Edge')]",
+    "description": ":returns: All the edges in this Shape"
+  },
+  {
+    "class": "Face",
+    "name": "Faces",
+    "signature": "(self) -> List[ForwardRef('Face')]",
+    "description": ":returns: All the faces in this Shape"
+  },
+  {
+    "class": "Face",
+    "name": "ShapeType",
+    "signature": "(self) -> Literal['Vertex', 'Edge', 'Wire', 'Face', 'Shell', 'Solid', 'CompSolid', 'Compound']",
+    "description": ""
+  },
+  {
+    "class": "Face",
+    "name": "Shells",
+    "signature": "(self) -> List[ForwardRef('Shell')]",
+    "description": ":returns: All the shells in this Shape"
+  },
+  {
+    "class": "Face",
+    "name": "Solids",
+    "signature": "(self) -> List[ForwardRef('Solid')]",
+    "description": ":returns: All the solids in this Shape"
+  },
+  {
+    "class": "Face",
+    "name": "Vertices",
+    "signature": "(self) -> List[ForwardRef('Vertex')]",
+    "description": ":returns: All the vertices in this Shape"
+  },
+  {
+    "class": "Face",
+    "name": "Volume",
+    "signature": "(self) -> float",
+    "description": ":returns: The volume of this Shape"
+  },
+  {
+    "class": "Face",
+    "name": "Wires",
+    "signature": "(self) -> List[ForwardRef('Wire')]",
+    "description": ":returns: All the wires in this Shape"
+  },
+  {
+    "class": "Face",
+    "name": "ancestors",
+    "signature": "(self, shape: 'Shape', kind: Literal['Vertex', 'Edge', 'Wire', 'Face', 'Shell', 'Solid', 'CompSolid', 'Compound']) -> 'Compound'",
+    "description": "Iterate over ancestors, i.e. shapes of same kind within shape that contain self."
+  },
+  {
+    "class": "Face",
+    "name": "cast",
+    "signature": "(obj: OCP.TopoDS.TopoDS_Shape, forConstruction: bool = False) -> 'Shape'",
+    "description": "Returns the right type of wrapper, given a OCCT object"
+  },
+  {
+    "class": "Face",
+    "name": "centerOfMass",
+    "signature": "(obj: 'Shape') -> cadquery.occ_impl.geom.Vector",
+    "description": "Calculates the center of 'mass' of an object."
+  },
+  {
+    "class": "Face",
+    "name": "chamfer2D",
+    "signature": "(self, d: float, vertices: Iterable[cadquery.occ_impl.shapes.Vertex]) -> 'Face'",
+    "description": "Apply 2D chamfer to a face"
+  },
+  {
+    "class": "Face",
+    "name": "clean",
+    "signature": "(self: ~T) -> ~T",
+    "description": "Experimental clean using ShapeUpgrade"
+  },
+  {
+    "class": "Face",
+    "name": "computeMass",
+    "signature": "(obj: 'Shape') -> float",
+    "description": "Calculates the 'mass' of an object."
+  },
+  {
+    "class": "Face",
+    "name": "constructOn",
+    "signature": "(f: 'Face', outer: 'Wire', *inner: 'Wire') -> 'Face'",
+    "description": ""
+  },
+  {
+    "class": "Face",
+    "name": "copy",
+    "signature": "(self: ~T, mesh: bool = False) -> ~T",
+    "description": "Creates a new object that is a copy of this object."
+  },
+  {
+    "class": "Face",
+    "name": "cut",
+    "signature": "(self, *toCut: 'Shape', tol: Optional[float] = None) -> 'Shape'",
+    "description": "Remove the positional arguments from this Shape."
+  },
+  {
+    "class": "Face",
+    "name": "distance",
+    "signature": "(self, other: 'Shape') -> float",
+    "description": "Minimal distance between two shapes"
+  },
+  {
+    "class": "Face",
+    "name": "distances",
+    "signature": "(self, *others: 'Shape') -> Iterator[float]",
+    "description": "Minimal distances to between self and other shapes"
+  },
+  {
+    "class": "Face",
+    "name": "edges",
+    "signature": "(self, selector: Union[cadquery.selectors.Selector, str, NoneType] = None) -> 'Shape'",
+    "description": "Select edges."
+  },
+  {
+    "class": "Face",
+    "name": "exportBrep",
+    "signature": "(self, f: Union[str, _io.BytesIO]) -> bool",
+    "description": "Export this shape to a BREP file"
+  },
+  {
+    "class": "Face",
+    "name": "exportStep",
+    "signature": "(self, fileName: str, **kwargs) -> OCP.IFSelect.IFSelect_ReturnStatus",
+    "description": "Export this shape to a STEP file."
+  },
+  {
+    "class": "Face",
+    "name": "exportStl",
+    "signature": "(self, fileName: str, tolerance: float = 0.001, angularTolerance: float = 0.1, ascii: bool = False, relative: bool = True, parallel: bool = True) -> bool",
+    "description": "Exports a shape to a specified STL file."
+  },
+  {
+    "class": "Face",
+    "name": "faces",
+    "signature": "(self, selector: Union[cadquery.selectors.Selector, str, NoneType] = None) -> 'Shape'",
+    "description": "Select faces."
+  },
+  {
+    "class": "Face",
+    "name": "facesIntersectedByLine",
+    "signature": "(self, point: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]], axis: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]], tol: float = 0.0001, direction: Optional[Literal['AlongAxis', 'Opposite']] = None)",
+    "description": "Computes the intersections between the provided line and the faces of this Shape"
+  },
+  {
+    "class": "Face",
+    "name": "fillet2D",
+    "signature": "(self, radius: float, vertices: Iterable[cadquery.occ_impl.shapes.Vertex]) -> 'Face'",
+    "description": "Apply 2D fillet to a face"
+  },
+  {
+    "class": "Face",
+    "name": "fix",
+    "signature": "(self: ~T) -> ~T",
+    "description": "Try to fix shape if not valid"
+  },
+  {
+    "class": "Face",
+    "name": "fuse",
+    "signature": "(self, *toFuse: 'Shape', glue: bool = False, tol: Optional[float] = None) -> 'Shape'",
+    "description": "Fuse the positional arguments with this Shape."
+  },
+  {
+    "class": "Face",
+    "name": "geomType",
+    "signature": "(self) -> Literal['Vertex', 'Wire', 'Shell', 'Solid', 'Compound', 'PLANE', 'CYLINDER', 'CONE', 'SPHERE', 'TORUS', 'BEZIER', 'BSPLINE', 'REVOLUTION', 'EXTRUSION', 'OFFSET', 'OTHER', 'LINE', 'CIRCLE', 'ELLIPSE', 'HYPERBOLA', 'PARABOLA']",
+    "description": "Gets the underlying geometry type."
+  },
+  {
+    "class": "Face",
+    "name": "hashCode",
+    "signature": "(self) -> int",
+    "description": "Returns a hashed value denoting this shape. It is computed from the"
+  },
+  {
+    "class": "Face",
+    "name": "importBrep",
+    "signature": "(f: Union[str, _io.BytesIO]) -> 'Shape'",
+    "description": "Import shape from a BREP file"
+  },
+  {
+    "class": "Face",
+    "name": "innerWires",
+    "signature": "(self) -> List[cadquery.occ_impl.shapes.Wire]",
+    "description": ""
+  },
+  {
+    "class": "Face",
+    "name": "intersect",
+    "signature": "(self, *toIntersect: 'Shape', tol: Optional[float] = None) -> 'Shape'",
+    "description": "Intersection of the positional arguments and this Shape."
+  },
+  {
+    "class": "Face",
+    "name": "isEqual",
+    "signature": "(self, other: 'Shape') -> bool",
+    "description": "Returns True if two shapes are equal, i.e. if they share the same"
+  },
+  {
+    "class": "Face",
+    "name": "isNull",
+    "signature": "(self) -> bool",
+    "description": "Returns true if this shape is null. In other words, it references no"
+  },
+  {
+    "class": "Face",
+    "name": "isSame",
+    "signature": "(self, other: 'Shape') -> bool",
+    "description": "Returns True if other and this shape are same, i.e. if they share the"
+  },
+  {
+    "class": "Face",
+    "name": "isValid",
+    "signature": "(self) -> bool",
+    "description": "Returns True if no defect is detected on the shape S or any of its"
+  },
+  {
+    "class": "Face",
+    "name": "locate",
+    "signature": "(self: ~T, loc: cadquery.occ_impl.geom.Location) -> ~T",
+    "description": "Apply a location in absolute sense to self"
+  },
+  {
+    "class": "Face",
+    "name": "located",
+    "signature": "(self: ~T, loc: cadquery.occ_impl.geom.Location) -> ~T",
+    "description": "Apply a location in absolute sense to a copy of self"
+  },
+  {
+    "class": "Face",
+    "name": "location",
+    "signature": "(self) -> cadquery.occ_impl.geom.Location",
+    "description": "Return the current location"
+  },
+  {
+    "class": "Face",
+    "name": "makeFromWires",
+    "signature": "(outerWire: cadquery.occ_impl.shapes.Wire, innerWires: List[cadquery.occ_impl.shapes.Wire] = []) -> 'Face'",
+    "description": "Makes a planar face from one or more wires"
+  },
+  {
+    "class": "Face",
+    "name": "makeNSidedSurface",
+    "signature": "(edges: Iterable[Union[cadquery.occ_impl.shapes.Edge, cadquery.occ_impl.shapes.Wire]], constraints: Iterable[Union[cadquery.occ_impl.shapes.Edge, cadquery.occ_impl.shapes.Wire, ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]], OCP.gp.gp_Pnt]], continuity: OCP.GeomAbs.GeomAbs_Shape = <GeomAbs_Shape.GeomAbs_C0: 0>, degree: int = 3, nbPtsOnCur: int = 15, nbIter: int = 2, anisotropy: bool = False, tol2d: float = 1e-05, tol3d: float = 0.0001, tolAng: float = 0.01, tolCurv: float = 0.1, maxDeg: int = 8, maxSegments: int = 9) -> 'Face'",
+    "description": "Returns a surface enclosed by a closed polygon defined by 'edges' and 'constraints'."
+  },
+  {
+    "class": "Face",
+    "name": "makePlane",
+    "signature": "(length: Optional[float] = None, width: Optional[float] = None, basePnt: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]] = (0, 0, 0), dir: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]] = (0, 0, 1)) -> 'Face'",
+    "description": ""
+  },
+  {
+    "class": "Face",
+    "name": "makeRuledSurface",
+    "signature": "(edgeOrWire1, edgeOrWire2)",
+    "description": "makeRuledSurface(Edge|Wire,Edge|Wire) -- Make a ruled surface"
+  },
+  {
+    "class": "Face",
+    "name": "makeSplineApprox",
+    "signature": "(points: List[List[cadquery.occ_impl.geom.Vector]], tol: float = 0.01, smoothing: Optional[Tuple[float, float, float]] = None, minDeg: int = 1, maxDeg: int = 3) -> 'Face'",
+    "description": "Approximate a spline surface through the provided points."
+  },
+  {
+    "class": "Face",
+    "name": "matrixOfInertia",
+    "signature": "(obj: 'Shape') -> List[List[float]]",
+    "description": "Calculates the matrix of inertia of an object."
+  },
+  {
+    "class": "Face",
+    "name": "mesh",
+    "signature": "(self, tolerance: float, angularTolerance: float = 0.1)",
+    "description": "Generate triangulation if none exists."
+  },
+  {
+    "class": "Face",
+    "name": "mirror",
+    "signature": "(self, mirrorPlane: Union[Literal['XY', 'YX', 'XZ', 'ZX', 'YZ', 'ZY'], ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]] = 'XY', basePointVector: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]] = (0, 0, 0)) -> 'Shape'",
+    "description": "Applies a mirror transform to this Shape. Does not duplicate objects"
+  },
+  {
+    "class": "Face",
+    "name": "move",
+    "signature": "(self: ~T, loc: cadquery.occ_impl.geom.Location) -> ~T",
+    "description": "Apply a location in relative sense (i.e. update current location) to self"
+  },
+  {
+    "class": "Face",
+    "name": "moved",
+    "signature": "(self: ~T, loc: cadquery.occ_impl.geom.Location) -> ~T",
+    "description": "Apply a location in relative sense (i.e. update current location) to a copy of self"
+  },
+  {
+    "class": "Face",
+    "name": "normalAt",
+    "signature": "(self, locationVector: Optional[cadquery.occ_impl.geom.Vector] = None) -> cadquery.occ_impl.geom.Vector",
+    "description": "Computes the normal vector at the desired location on the face."
+  },
+  {
+    "class": "Face",
+    "name": "outerWire",
+    "signature": "(self) -> cadquery.occ_impl.shapes.Wire",
+    "description": ""
+  },
+  {
+    "class": "Face",
+    "name": "project",
+    "signature": "(self, other: 'Face', d: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]]) -> 'Face'",
+    "description": ""
+  },
+  {
+    "class": "Face",
+    "name": "rotate",
+    "signature": "(self: ~T, startVector: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]], endVector: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]], angleDegrees: float) -> ~T",
+    "description": "Rotates a shape around an axis."
+  },
+  {
+    "class": "Face",
+    "name": "scale",
+    "signature": "(self, factor: float) -> 'Shape'",
+    "description": "Scales this shape through a transformation."
+  },
+  {
+    "class": "Face",
+    "name": "shells",
+    "signature": "(self, selector: Union[cadquery.selectors.Selector, str, NoneType] = None) -> 'Shape'",
+    "description": "Select shells."
+  },
+  {
+    "class": "Face",
+    "name": "siblings",
+    "signature": "(self, shape: 'Shape', kind: Literal['Vertex', 'Edge', 'Wire', 'Face', 'Shell', 'Solid', 'CompSolid', 'Compound'], level: int = 1) -> 'Compound'",
+    "description": "Iterate over siblings, i.e. shapes within shape that share subshapes of kind with self."
+  },
+  {
+    "class": "Face",
+    "name": "solids",
+    "signature": "(self, selector: Union[cadquery.selectors.Selector, str, NoneType] = None) -> 'Shape'",
+    "description": "Select solids."
+  },
+  {
+    "class": "Face",
+    "name": "split",
+    "signature": "(self, *splitters: 'Shape') -> 'Shape'",
+    "description": "Split this shape with the positional arguments."
+  },
+  {
+    "class": "Face",
+    "name": "tessellate",
+    "signature": "(self, tolerance: float, angularTolerance: float = 0.1) -> Tuple[List[cadquery.occ_impl.geom.Vector], List[Tuple[int, int, int]]]",
+    "description": ""
+  },
+  {
+    "class": "Face",
+    "name": "thicken",
+    "signature": "(self, thickness: float) -> 'Solid'",
+    "description": "Return a thickened face"
+  },
+  {
+    "class": "Face",
+    "name": "toArcs",
+    "signature": "(self, tolerance: float = 0.001) -> 'Face'",
+    "description": "Approximate planar face with arcs and straight line segments."
+  },
+  {
+    "class": "Face",
+    "name": "toPln",
+    "signature": "(self) -> OCP.gp.gp_Pln",
+    "description": "Convert this face to a gp_Pln."
+  },
+  {
+    "class": "Face",
+    "name": "toSplines",
+    "signature": "(self: ~T, degree: int = 3, tolerance: float = 0.001, nurbs: bool = False) -> ~T",
+    "description": "Approximate shape with b-splines of the specified degree."
+  },
+  {
+    "class": "Face",
+    "name": "toVtkPolyData",
+    "signature": "(self, tolerance: Optional[float] = None, angularTolerance: Optional[float] = None, normals: bool = False) -> vtkmodules.vtkCommonDataModel.vtkPolyData",
+    "description": "Convert shape to vtkPolyData"
+  },
+  {
+    "class": "Face",
+    "name": "transformGeometry",
+    "signature": "(self, tMatrix: cadquery.occ_impl.geom.Matrix) -> 'Shape'",
+    "description": "Transforms this shape by tMatrix."
+  },
+  {
+    "class": "Face",
+    "name": "transformShape",
+    "signature": "(self, tMatrix: cadquery.occ_impl.geom.Matrix) -> 'Shape'",
+    "description": "Transforms this Shape by tMatrix. Also see :py:meth:`transformGeometry`."
+  },
+  {
+    "class": "Face",
+    "name": "translate",
+    "signature": "(self: ~T, vector: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]]) -> ~T",
+    "description": "Translates this shape through a transformation."
+  },
+  {
+    "class": "Face",
+    "name": "vertices",
+    "signature": "(self, selector: Union[cadquery.selectors.Selector, str, NoneType] = None) -> 'Shape'",
+    "description": "Select vertices."
+  },
+  {
+    "class": "Face",
+    "name": "wires",
+    "signature": "(self, selector: Union[cadquery.selectors.Selector, str, NoneType] = None) -> 'Shape'",
+    "description": "Select wires."
+  },
+  {
+    "class": "Edge",
+    "name": "Area",
+    "signature": "(self) -> float",
+    "description": ":returns: The surface area of all faces in this Shape"
+  },
+  {
+    "class": "Edge",
+    "name": "BoundingBox",
+    "signature": "(self, tolerance: Optional[float] = None) -> cadquery.occ_impl.geom.BoundBox",
+    "description": "Create a bounding box for this Shape."
+  },
+  {
+    "class": "Edge",
+    "name": "Center",
+    "signature": "(self) -> cadquery.occ_impl.geom.Vector",
+    "description": ":returns: The point of the center of mass of this Shape"
+  },
+  {
+    "class": "Edge",
+    "name": "CenterOfBoundBox",
+    "signature": "(self, tolerance: Optional[float] = None) -> cadquery.occ_impl.geom.Vector",
+    "description": ":param tolerance: Tolerance passed to the :py:meth:`BoundingBox` method"
+  },
+  {
+    "class": "Edge",
+    "name": "Closed",
+    "signature": "(self) -> bool",
+    "description": ":returns: The closedness flag"
+  },
+  {
+    "class": "Edge",
+    "name": "CombinedCenter",
+    "signature": "(objects: Iterable[ForwardRef('Shape')]) -> cadquery.occ_impl.geom.Vector",
+    "description": "Calculates the center of mass of multiple objects."
+  },
+  {
+    "class": "Edge",
+    "name": "CombinedCenterOfBoundBox",
+    "signature": "(objects: List[ForwardRef('Shape')]) -> cadquery.occ_impl.geom.Vector",
+    "description": "Calculates the center of a bounding box of multiple objects."
+  },
+  {
+    "class": "Edge",
+    "name": "CompSolids",
+    "signature": "(self) -> List[ForwardRef('CompSolid')]",
+    "description": ":returns: All the compsolids in this Shape"
+  },
+  {
+    "class": "Edge",
+    "name": "Compounds",
+    "signature": "(self) -> List[ForwardRef('Compound')]",
+    "description": ":returns: All the compounds in this Shape"
+  },
+  {
+    "class": "Edge",
+    "name": "Edges",
+    "signature": "(self) -> List[ForwardRef('Edge')]",
+    "description": ":returns: All the edges in this Shape"
+  },
+  {
+    "class": "Edge",
+    "name": "Faces",
+    "signature": "(self) -> List[ForwardRef('Face')]",
+    "description": ":returns: All the faces in this Shape"
+  },
+  {
+    "class": "Edge",
+    "name": "IsClosed",
+    "signature": "(self: cadquery.occ_impl.shapes.Mixin1DProtocol) -> bool",
+    "description": ""
+  },
+  {
+    "class": "Edge",
+    "name": "Length",
+    "signature": "(self: cadquery.occ_impl.shapes.Mixin1DProtocol) -> float",
+    "description": ""
+  },
+  {
+    "class": "Edge",
+    "name": "ShapeType",
+    "signature": "(self) -> Literal['Vertex', 'Edge', 'Wire', 'Face', 'Shell', 'Solid', 'CompSolid', 'Compound']",
+    "description": ""
+  },
+  {
+    "class": "Edge",
+    "name": "Shells",
+    "signature": "(self) -> List[ForwardRef('Shell')]",
+    "description": ":returns: All the shells in this Shape"
+  },
+  {
+    "class": "Edge",
+    "name": "Solids",
+    "signature": "(self) -> List[ForwardRef('Solid')]",
+    "description": ":returns: All the solids in this Shape"
+  },
+  {
+    "class": "Edge",
+    "name": "Vertices",
+    "signature": "(self) -> List[ForwardRef('Vertex')]",
+    "description": ":returns: All the vertices in this Shape"
+  },
+  {
+    "class": "Edge",
+    "name": "Volume",
+    "signature": "(self) -> float",
+    "description": ":returns: The volume of this Shape"
+  },
+  {
+    "class": "Edge",
+    "name": "Wires",
+    "signature": "(self) -> List[ForwardRef('Wire')]",
+    "description": ":returns: All the wires in this Shape"
+  },
+  {
+    "class": "Edge",
+    "name": "ancestors",
+    "signature": "(self, shape: 'Shape', kind: Literal['Vertex', 'Edge', 'Wire', 'Face', 'Shell', 'Solid', 'CompSolid', 'Compound']) -> 'Compound'",
+    "description": "Iterate over ancestors, i.e. shapes of same kind within shape that contain self."
+  },
+  {
+    "class": "Edge",
+    "name": "arcCenter",
+    "signature": "(self) -> cadquery.occ_impl.geom.Vector",
+    "description": "Center of an underlying circle or ellipse geometry."
+  },
+  {
+    "class": "Edge",
+    "name": "cast",
+    "signature": "(obj: OCP.TopoDS.TopoDS_Shape, forConstruction: bool = False) -> 'Shape'",
+    "description": "Returns the right type of wrapper, given a OCCT object"
+  },
+  {
+    "class": "Edge",
+    "name": "centerOfMass",
+    "signature": "(obj: 'Shape') -> cadquery.occ_impl.geom.Vector",
+    "description": "Calculates the center of 'mass' of an object."
+  },
+  {
+    "class": "Edge",
+    "name": "clean",
+    "signature": "(self: ~T) -> ~T",
+    "description": "Experimental clean using ShapeUpgrade"
+  },
+  {
+    "class": "Edge",
+    "name": "close",
+    "signature": "(self) -> Union[ForwardRef('Edge'), ForwardRef('Wire')]",
+    "description": "Close an Edge"
+  },
+  {
+    "class": "Edge",
+    "name": "computeMass",
+    "signature": "(obj: 'Shape') -> float",
+    "description": "Calculates the 'mass' of an object."
+  },
+  {
+    "class": "Edge",
+    "name": "copy",
+    "signature": "(self: ~T, mesh: bool = False) -> ~T",
+    "description": "Creates a new object that is a copy of this object."
+  },
+  {
+    "class": "Edge",
+    "name": "cut",
+    "signature": "(self, *toCut: 'Shape', tol: Optional[float] = None) -> 'Shape'",
+    "description": "Remove the positional arguments from this Shape."
+  },
+  {
+    "class": "Edge",
+    "name": "distance",
+    "signature": "(self, other: 'Shape') -> float",
+    "description": "Minimal distance between two shapes"
+  },
+  {
+    "class": "Edge",
+    "name": "distances",
+    "signature": "(self, *others: 'Shape') -> Iterator[float]",
+    "description": "Minimal distances to between self and other shapes"
+  },
+  {
+    "class": "Edge",
+    "name": "edges",
+    "signature": "(self, selector: Union[cadquery.selectors.Selector, str, NoneType] = None) -> 'Shape'",
+    "description": "Select edges."
+  },
+  {
+    "class": "Edge",
+    "name": "endPoint",
+    "signature": "(self: cadquery.occ_impl.shapes.Mixin1DProtocol) -> cadquery.occ_impl.geom.Vector",
+    "description": ":return: a vector representing the end point of this edge."
+  },
+  {
+    "class": "Edge",
+    "name": "exportBrep",
+    "signature": "(self, f: Union[str, _io.BytesIO]) -> bool",
+    "description": "Export this shape to a BREP file"
+  },
+  {
+    "class": "Edge",
+    "name": "exportStep",
+    "signature": "(self, fileName: str, **kwargs) -> OCP.IFSelect.IFSelect_ReturnStatus",
+    "description": "Export this shape to a STEP file."
+  },
+  {
+    "class": "Edge",
+    "name": "exportStl",
+    "signature": "(self, fileName: str, tolerance: float = 0.001, angularTolerance: float = 0.1, ascii: bool = False, relative: bool = True, parallel: bool = True) -> bool",
+    "description": "Exports a shape to a specified STL file."
+  },
+  {
+    "class": "Edge",
+    "name": "faces",
+    "signature": "(self, selector: Union[cadquery.selectors.Selector, str, NoneType] = None) -> 'Shape'",
+    "description": "Select faces."
+  },
+  {
+    "class": "Edge",
+    "name": "facesIntersectedByLine",
+    "signature": "(self, point: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]], axis: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]], tol: float = 0.0001, direction: Optional[Literal['AlongAxis', 'Opposite']] = None)",
+    "description": "Computes the intersections between the provided line and the faces of this Shape"
+  },
+  {
+    "class": "Edge",
+    "name": "fix",
+    "signature": "(self: ~T) -> ~T",
+    "description": "Try to fix shape if not valid"
+  },
+  {
+    "class": "Edge",
+    "name": "fuse",
+    "signature": "(self, *toFuse: 'Shape', glue: bool = False, tol: Optional[float] = None) -> 'Shape'",
+    "description": "Fuse the positional arguments with this Shape."
+  },
+  {
+    "class": "Edge",
+    "name": "geomType",
+    "signature": "(self) -> Literal['Vertex', 'Wire', 'Shell', 'Solid', 'Compound', 'PLANE', 'CYLINDER', 'CONE', 'SPHERE', 'TORUS', 'BEZIER', 'BSPLINE', 'REVOLUTION', 'EXTRUSION', 'OFFSET', 'OTHER', 'LINE', 'CIRCLE', 'ELLIPSE', 'HYPERBOLA', 'PARABOLA']",
+    "description": "Gets the underlying geometry type."
+  },
+  {
+    "class": "Edge",
+    "name": "hashCode",
+    "signature": "(self) -> int",
+    "description": "Returns a hashed value denoting this shape. It is computed from the"
+  },
+  {
+    "class": "Edge",
+    "name": "importBrep",
+    "signature": "(f: Union[str, _io.BytesIO]) -> 'Shape'",
+    "description": "Import shape from a BREP file"
+  },
+  {
+    "class": "Edge",
+    "name": "intersect",
+    "signature": "(self, *toIntersect: 'Shape', tol: Optional[float] = None) -> 'Shape'",
+    "description": "Intersection of the positional arguments and this Shape."
+  },
+  {
+    "class": "Edge",
+    "name": "isEqual",
+    "signature": "(self, other: 'Shape') -> bool",
+    "description": "Returns True if two shapes are equal, i.e. if they share the same"
+  },
+  {
+    "class": "Edge",
+    "name": "isNull",
+    "signature": "(self) -> bool",
+    "description": "Returns true if this shape is null. In other words, it references no"
+  },
+  {
+    "class": "Edge",
+    "name": "isSame",
+    "signature": "(self, other: 'Shape') -> bool",
+    "description": "Returns True if other and this shape are same, i.e. if they share the"
+  },
+  {
+    "class": "Edge",
+    "name": "isValid",
+    "signature": "(self) -> bool",
+    "description": "Returns True if no defect is detected on the shape S or any of its"
+  },
+  {
+    "class": "Edge",
+    "name": "locate",
+    "signature": "(self: ~T, loc: cadquery.occ_impl.geom.Location) -> ~T",
+    "description": "Apply a location in absolute sense to self"
+  },
+  {
+    "class": "Edge",
+    "name": "located",
+    "signature": "(self: ~T, loc: cadquery.occ_impl.geom.Location) -> ~T",
+    "description": "Apply a location in absolute sense to a copy of self"
+  },
+  {
+    "class": "Edge",
+    "name": "location",
+    "signature": "(self) -> cadquery.occ_impl.geom.Location",
+    "description": "Return the current location"
+  },
+  {
+    "class": "Edge",
+    "name": "locationAt",
+    "signature": "(self: cadquery.occ_impl.shapes.Mixin1DProtocol, d: float, mode: Literal['length', 'parameter'] = 'length', frame: Literal['frenet', 'corrected'] = 'frenet', planar: bool = False) -> cadquery.occ_impl.geom.Location",
+    "description": "Generate a location along the underlying curve."
+  },
+  {
+    "class": "Edge",
+    "name": "locations",
+    "signature": "(self: cadquery.occ_impl.shapes.Mixin1DProtocol, ds: Iterable[float], mode: Literal['length', 'parameter'] = 'length', frame: Literal['frenet', 'corrected'] = 'frenet', planar: bool = False) -> List[cadquery.occ_impl.geom.Location]",
+    "description": "Generate location along the curve"
+  },
+  {
+    "class": "Edge",
+    "name": "makeCircle",
+    "signature": "(radius: float, pnt: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]] = Vector: (0.0, 0.0, 0.0), dir: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]] = Vector: (0.0, 0.0, 1.0), angle1: float = 360.0, angle2: float = 360, orientation=True) -> 'Edge'",
+    "description": ""
+  },
+  {
+    "class": "Edge",
+    "name": "makeEllipse",
+    "signature": "(x_radius: float, y_radius: float, pnt: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]] = Vector: (0.0, 0.0, 0.0), dir: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]] = Vector: (0.0, 0.0, 1.0), xdir: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]] = Vector: (1.0, 0.0, 0.0), angle1: float = 360.0, angle2: float = 360.0, sense: Literal[-1, 1] = 1) -> 'Edge'",
+    "description": "Makes an Ellipse centered at the provided point, having normal in the provided direction."
+  },
+  {
+    "class": "Edge",
+    "name": "makeLine",
+    "signature": "(v1: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]], v2: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]]) -> 'Edge'",
+    "description": "Create a line between two points"
+  },
+  {
+    "class": "Edge",
+    "name": "makeSpline",
+    "signature": "(listOfVector: List[cadquery.occ_impl.geom.Vector], tangents: Optional[Sequence[cadquery.occ_impl.geom.Vector]] = None, periodic: bool = False, parameters: Optional[Sequence[float]] = None, scale: bool = True, tol: float = 1e-06) -> 'Edge'",
+    "description": "Interpolate a spline through the provided points."
+  },
+  {
+    "class": "Edge",
+    "name": "makeSplineApprox",
+    "signature": "(listOfVector: List[cadquery.occ_impl.geom.Vector], tol: float = 0.001, smoothing: Optional[Tuple[float, float, float]] = None, minDeg: int = 1, maxDeg: int = 6) -> 'Edge'",
+    "description": "Approximate a spline through the provided points."
+  },
+  {
+    "class": "Edge",
+    "name": "makeTangentArc",
+    "signature": "(v1: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]], v2: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]], v3: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]]) -> 'Edge'",
+    "description": "Makes a tangent arc from point v1, in the direction of v2 and ends at v3."
+  },
+  {
+    "class": "Edge",
+    "name": "makeThreePointArc",
+    "signature": "(v1: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]], v2: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]], v3: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]]) -> 'Edge'",
+    "description": "Makes a three point arc through the provided points"
+  },
+  {
+    "class": "Edge",
+    "name": "matrixOfInertia",
+    "signature": "(obj: 'Shape') -> List[List[float]]",
+    "description": "Calculates the matrix of inertia of an object."
+  },
+  {
+    "class": "Edge",
+    "name": "mesh",
+    "signature": "(self, tolerance: float, angularTolerance: float = 0.1)",
+    "description": "Generate triangulation if none exists."
+  },
+  {
+    "class": "Edge",
+    "name": "mirror",
+    "signature": "(self, mirrorPlane: Union[Literal['XY', 'YX', 'XZ', 'ZX', 'YZ', 'ZY'], ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]] = 'XY', basePointVector: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]] = (0, 0, 0)) -> 'Shape'",
+    "description": "Applies a mirror transform to this Shape. Does not duplicate objects"
+  },
+  {
+    "class": "Edge",
+    "name": "move",
+    "signature": "(self: ~T, loc: cadquery.occ_impl.geom.Location) -> ~T",
+    "description": "Apply a location in relative sense (i.e. update current location) to self"
+  },
+  {
+    "class": "Edge",
+    "name": "moved",
+    "signature": "(self: ~T, loc: cadquery.occ_impl.geom.Location) -> ~T",
+    "description": "Apply a location in relative sense (i.e. update current location) to a copy of self"
+  },
+  {
+    "class": "Edge",
+    "name": "normal",
+    "signature": "(self: cadquery.occ_impl.shapes.Mixin1DProtocol) -> cadquery.occ_impl.geom.Vector",
+    "description": "Calculate the normal Vector. Only possible for planar curves."
+  },
+  {
+    "class": "Edge",
+    "name": "paramAt",
+    "signature": "(self: cadquery.occ_impl.shapes.Mixin1DProtocol, d: float) -> float",
+    "description": "Compute parameter value at the specified normalized distance."
+  },
+  {
+    "class": "Edge",
+    "name": "positionAt",
+    "signature": "(self: cadquery.occ_impl.shapes.Mixin1DProtocol, d: float, mode: Literal['length', 'parameter'] = 'length') -> cadquery.occ_impl.geom.Vector",
+    "description": "Generate a position along the underlying curve."
+  },
+  {
+    "class": "Edge",
+    "name": "positions",
+    "signature": "(self: cadquery.occ_impl.shapes.Mixin1DProtocol, ds: Iterable[float], mode: Literal['length', 'parameter'] = 'length') -> List[cadquery.occ_impl.geom.Vector]",
+    "description": "Generate positions along the underlying curve"
+  },
+  {
+    "class": "Edge",
+    "name": "project",
+    "signature": "(self: ~T1D, face: 'Face', d: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]], closest: bool = True) -> Union[~T1D, List[~T1D]]",
+    "description": "Project onto a face along the specified direction"
+  },
+  {
+    "class": "Edge",
+    "name": "radius",
+    "signature": "(self: cadquery.occ_impl.shapes.Mixin1DProtocol) -> float",
+    "description": "Calculate the radius."
+  },
+  {
+    "class": "Edge",
+    "name": "rotate",
+    "signature": "(self: ~T, startVector: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]], endVector: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]], angleDegrees: float) -> ~T",
+    "description": "Rotates a shape around an axis."
+  },
+  {
+    "class": "Edge",
+    "name": "scale",
+    "signature": "(self, factor: float) -> 'Shape'",
+    "description": "Scales this shape through a transformation."
+  },
+  {
+    "class": "Edge",
+    "name": "shells",
+    "signature": "(self, selector: Union[cadquery.selectors.Selector, str, NoneType] = None) -> 'Shape'",
+    "description": "Select shells."
+  },
+  {
+    "class": "Edge",
+    "name": "siblings",
+    "signature": "(self, shape: 'Shape', kind: Literal['Vertex', 'Edge', 'Wire', 'Face', 'Shell', 'Solid', 'CompSolid', 'Compound'], level: int = 1) -> 'Compound'",
+    "description": "Iterate over siblings, i.e. shapes within shape that share subshapes of kind with self."
+  },
+  {
+    "class": "Edge",
+    "name": "solids",
+    "signature": "(self, selector: Union[cadquery.selectors.Selector, str, NoneType] = None) -> 'Shape'",
+    "description": "Select solids."
+  },
+  {
+    "class": "Edge",
+    "name": "split",
+    "signature": "(self, *splitters: 'Shape') -> 'Shape'",
+    "description": "Split this shape with the positional arguments."
+  },
+  {
+    "class": "Edge",
+    "name": "startPoint",
+    "signature": "(self: cadquery.occ_impl.shapes.Mixin1DProtocol) -> cadquery.occ_impl.geom.Vector",
+    "description": ":return: a vector representing the start point of this edge"
+  },
+  {
+    "class": "Edge",
+    "name": "tangentAt",
+    "signature": "(self: cadquery.occ_impl.shapes.Mixin1DProtocol, locationParam: float = 0.5, mode: Literal['length', 'parameter'] = 'length') -> cadquery.occ_impl.geom.Vector",
+    "description": "Compute tangent vector at the specified location."
+  },
+  {
+    "class": "Edge",
+    "name": "tessellate",
+    "signature": "(self, tolerance: float, angularTolerance: float = 0.1) -> Tuple[List[cadquery.occ_impl.geom.Vector], List[Tuple[int, int, int]]]",
+    "description": ""
+  },
+  {
+    "class": "Edge",
+    "name": "toSplines",
+    "signature": "(self: ~T, degree: int = 3, tolerance: float = 0.001, nurbs: bool = False) -> ~T",
+    "description": "Approximate shape with b-splines of the specified degree."
+  },
+  {
+    "class": "Edge",
+    "name": "toVtkPolyData",
+    "signature": "(self, tolerance: Optional[float] = None, angularTolerance: Optional[float] = None, normals: bool = False) -> vtkmodules.vtkCommonDataModel.vtkPolyData",
+    "description": "Convert shape to vtkPolyData"
+  },
+  {
+    "class": "Edge",
+    "name": "transformGeometry",
+    "signature": "(self, tMatrix: cadquery.occ_impl.geom.Matrix) -> 'Shape'",
+    "description": "Transforms this shape by tMatrix."
+  },
+  {
+    "class": "Edge",
+    "name": "transformShape",
+    "signature": "(self, tMatrix: cadquery.occ_impl.geom.Matrix) -> 'Shape'",
+    "description": "Transforms this Shape by tMatrix. Also see :py:meth:`transformGeometry`."
+  },
+  {
+    "class": "Edge",
+    "name": "translate",
+    "signature": "(self: ~T, vector: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]]) -> ~T",
+    "description": "Translates this shape through a transformation."
+  },
+  {
+    "class": "Edge",
+    "name": "vertices",
+    "signature": "(self, selector: Union[cadquery.selectors.Selector, str, NoneType] = None) -> 'Shape'",
+    "description": "Select vertices."
+  },
+  {
+    "class": "Edge",
+    "name": "wires",
+    "signature": "(self, selector: Union[cadquery.selectors.Selector, str, NoneType] = None) -> 'Shape'",
+    "description": "Select wires."
+  },
+  {
+    "class": "Wire",
+    "name": "Area",
+    "signature": "(self) -> float",
+    "description": ":returns: The surface area of all faces in this Shape"
+  },
+  {
+    "class": "Wire",
+    "name": "BoundingBox",
+    "signature": "(self, tolerance: Optional[float] = None) -> cadquery.occ_impl.geom.BoundBox",
+    "description": "Create a bounding box for this Shape."
+  },
+  {
+    "class": "Wire",
+    "name": "Center",
+    "signature": "(self) -> cadquery.occ_impl.geom.Vector",
+    "description": ":returns: The point of the center of mass of this Shape"
+  },
+  {
+    "class": "Wire",
+    "name": "CenterOfBoundBox",
+    "signature": "(self, tolerance: Optional[float] = None) -> cadquery.occ_impl.geom.Vector",
+    "description": ":param tolerance: Tolerance passed to the :py:meth:`BoundingBox` method"
+  },
+  {
+    "class": "Wire",
+    "name": "Closed",
+    "signature": "(self) -> bool",
+    "description": ":returns: The closedness flag"
+  },
+  {
+    "class": "Wire",
+    "name": "CombinedCenter",
+    "signature": "(objects: Iterable[ForwardRef('Shape')]) -> cadquery.occ_impl.geom.Vector",
+    "description": "Calculates the center of mass of multiple objects."
+  },
+  {
+    "class": "Wire",
+    "name": "CombinedCenterOfBoundBox",
+    "signature": "(objects: List[ForwardRef('Shape')]) -> cadquery.occ_impl.geom.Vector",
+    "description": "Calculates the center of a bounding box of multiple objects."
+  },
+  {
+    "class": "Wire",
+    "name": "CompSolids",
+    "signature": "(self) -> List[ForwardRef('CompSolid')]",
+    "description": ":returns: All the compsolids in this Shape"
+  },
+  {
+    "class": "Wire",
+    "name": "Compounds",
+    "signature": "(self) -> List[ForwardRef('Compound')]",
+    "description": ":returns: All the compounds in this Shape"
+  },
+  {
+    "class": "Wire",
+    "name": "Edges",
+    "signature": "(self) -> List[ForwardRef('Edge')]",
+    "description": ":returns: All the edges in this Shape"
+  },
+  {
+    "class": "Wire",
+    "name": "Faces",
+    "signature": "(self) -> List[ForwardRef('Face')]",
+    "description": ":returns: All the faces in this Shape"
+  },
+  {
+    "class": "Wire",
+    "name": "IsClosed",
+    "signature": "(self: cadquery.occ_impl.shapes.Mixin1DProtocol) -> bool",
+    "description": ""
+  },
+  {
+    "class": "Wire",
+    "name": "Length",
+    "signature": "(self: cadquery.occ_impl.shapes.Mixin1DProtocol) -> float",
+    "description": ""
+  },
+  {
+    "class": "Wire",
+    "name": "ShapeType",
+    "signature": "(self) -> Literal['Vertex', 'Edge', 'Wire', 'Face', 'Shell', 'Solid', 'CompSolid', 'Compound']",
+    "description": ""
+  },
+  {
+    "class": "Wire",
+    "name": "Shells",
+    "signature": "(self) -> List[ForwardRef('Shell')]",
+    "description": ":returns: All the shells in this Shape"
+  },
+  {
+    "class": "Wire",
+    "name": "Solids",
+    "signature": "(self) -> List[ForwardRef('Solid')]",
+    "description": ":returns: All the solids in this Shape"
+  },
+  {
+    "class": "Wire",
+    "name": "Vertices",
+    "signature": "(self) -> List[ForwardRef('Vertex')]",
+    "description": ":returns: All the vertices in this Shape"
+  },
+  {
+    "class": "Wire",
+    "name": "Volume",
+    "signature": "(self) -> float",
+    "description": ":returns: The volume of this Shape"
+  },
+  {
+    "class": "Wire",
+    "name": "Wires",
+    "signature": "(self) -> List[ForwardRef('Wire')]",
+    "description": ":returns: All the wires in this Shape"
+  },
+  {
+    "class": "Wire",
+    "name": "ancestors",
+    "signature": "(self, shape: 'Shape', kind: Literal['Vertex', 'Edge', 'Wire', 'Face', 'Shell', 'Solid', 'CompSolid', 'Compound']) -> 'Compound'",
+    "description": "Iterate over ancestors, i.e. shapes of same kind within shape that contain self."
+  },
+  {
+    "class": "Wire",
+    "name": "assembleEdges",
+    "signature": "(listOfEdges: Iterable[cadquery.occ_impl.shapes.Edge]) -> 'Wire'",
+    "description": "Attempts to build a wire that consists of the edges in the provided list"
+  },
+  {
+    "class": "Wire",
+    "name": "cast",
+    "signature": "(obj: OCP.TopoDS.TopoDS_Shape, forConstruction: bool = False) -> 'Shape'",
+    "description": "Returns the right type of wrapper, given a OCCT object"
+  },
+  {
+    "class": "Wire",
+    "name": "centerOfMass",
+    "signature": "(obj: 'Shape') -> cadquery.occ_impl.geom.Vector",
+    "description": "Calculates the center of 'mass' of an object."
+  },
+  {
+    "class": "Wire",
+    "name": "chamfer2D",
+    "signature": "(self, d: float, vertices: Iterable[cadquery.occ_impl.shapes.Vertex]) -> 'Wire'",
+    "description": "Apply 2D chamfer to a wire"
+  },
+  {
+    "class": "Wire",
+    "name": "clean",
+    "signature": "(self: ~T) -> ~T",
+    "description": "Experimental clean using ShapeUpgrade"
+  },
+  {
+    "class": "Wire",
+    "name": "close",
+    "signature": "(self) -> 'Wire'",
+    "description": "Close a Wire"
+  },
+  {
+    "class": "Wire",
+    "name": "combine",
+    "signature": "(listOfWires: Iterable[Union[ForwardRef('Wire'), cadquery.occ_impl.shapes.Edge]], tol: float = 1e-09) -> List[ForwardRef('Wire')]",
+    "description": "Attempt to combine a list of wires and edges into a new wire."
+  },
+  {
+    "class": "Wire",
+    "name": "computeMass",
+    "signature": "(obj: 'Shape') -> float",
+    "description": "Calculates the 'mass' of an object."
+  },
+  {
+    "class": "Wire",
+    "name": "copy",
+    "signature": "(self: ~T, mesh: bool = False) -> ~T",
+    "description": "Creates a new object that is a copy of this object."
+  },
+  {
+    "class": "Wire",
+    "name": "cut",
+    "signature": "(self, *toCut: 'Shape', tol: Optional[float] = None) -> 'Shape'",
+    "description": "Remove the positional arguments from this Shape."
+  },
+  {
+    "class": "Wire",
+    "name": "distance",
+    "signature": "(self, other: 'Shape') -> float",
+    "description": "Minimal distance between two shapes"
+  },
+  {
+    "class": "Wire",
+    "name": "distances",
+    "signature": "(self, *others: 'Shape') -> Iterator[float]",
+    "description": "Minimal distances to between self and other shapes"
+  },
+  {
+    "class": "Wire",
+    "name": "edges",
+    "signature": "(self, selector: Union[cadquery.selectors.Selector, str, NoneType] = None) -> 'Shape'",
+    "description": "Select edges."
+  },
+  {
+    "class": "Wire",
+    "name": "endPoint",
+    "signature": "(self: cadquery.occ_impl.shapes.Mixin1DProtocol) -> cadquery.occ_impl.geom.Vector",
+    "description": ":return: a vector representing the end point of this edge."
+  },
+  {
+    "class": "Wire",
+    "name": "exportBrep",
+    "signature": "(self, f: Union[str, _io.BytesIO]) -> bool",
+    "description": "Export this shape to a BREP file"
+  },
+  {
+    "class": "Wire",
+    "name": "exportStep",
+    "signature": "(self, fileName: str, **kwargs) -> OCP.IFSelect.IFSelect_ReturnStatus",
+    "description": "Export this shape to a STEP file."
+  },
+  {
+    "class": "Wire",
+    "name": "exportStl",
+    "signature": "(self, fileName: str, tolerance: float = 0.001, angularTolerance: float = 0.1, ascii: bool = False, relative: bool = True, parallel: bool = True) -> bool",
+    "description": "Exports a shape to a specified STL file."
+  },
+  {
+    "class": "Wire",
+    "name": "faces",
+    "signature": "(self, selector: Union[cadquery.selectors.Selector, str, NoneType] = None) -> 'Shape'",
+    "description": "Select faces."
+  },
+  {
+    "class": "Wire",
+    "name": "facesIntersectedByLine",
+    "signature": "(self, point: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]], axis: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]], tol: float = 0.0001, direction: Optional[Literal['AlongAxis', 'Opposite']] = None)",
+    "description": "Computes the intersections between the provided line and the faces of this Shape"
+  },
+  {
+    "class": "Wire",
+    "name": "fillet2D",
+    "signature": "(self, radius: float, vertices: Iterable[cadquery.occ_impl.shapes.Vertex]) -> 'Wire'",
+    "description": "Apply 2D fillet to a wire"
+  },
+  {
+    "class": "Wire",
+    "name": "fix",
+    "signature": "(self: ~T) -> ~T",
+    "description": "Try to fix shape if not valid"
+  },
+  {
+    "class": "Wire",
+    "name": "fuse",
+    "signature": "(self, *toFuse: 'Shape', glue: bool = False, tol: Optional[float] = None) -> 'Shape'",
+    "description": "Fuse the positional arguments with this Shape."
+  },
+  {
+    "class": "Wire",
+    "name": "geomType",
+    "signature": "(self) -> Literal['Vertex', 'Wire', 'Shell', 'Solid', 'Compound', 'PLANE', 'CYLINDER', 'CONE', 'SPHERE', 'TORUS', 'BEZIER', 'BSPLINE', 'REVOLUTION', 'EXTRUSION', 'OFFSET', 'OTHER', 'LINE', 'CIRCLE', 'ELLIPSE', 'HYPERBOLA', 'PARABOLA']",
+    "description": "Gets the underlying geometry type."
+  },
+  {
+    "class": "Wire",
+    "name": "hashCode",
+    "signature": "(self) -> int",
+    "description": "Returns a hashed value denoting this shape. It is computed from the"
+  },
+  {
+    "class": "Wire",
+    "name": "importBrep",
+    "signature": "(f: Union[str, _io.BytesIO]) -> 'Shape'",
+    "description": "Import shape from a BREP file"
+  },
+  {
+    "class": "Wire",
+    "name": "intersect",
+    "signature": "(self, *toIntersect: 'Shape', tol: Optional[float] = None) -> 'Shape'",
+    "description": "Intersection of the positional arguments and this Shape."
+  },
+  {
+    "class": "Wire",
+    "name": "isEqual",
+    "signature": "(self, other: 'Shape') -> bool",
+    "description": "Returns True if two shapes are equal, i.e. if they share the same"
+  },
+  {
+    "class": "Wire",
+    "name": "isNull",
+    "signature": "(self) -> bool",
+    "description": "Returns true if this shape is null. In other words, it references no"
+  },
+  {
+    "class": "Wire",
+    "name": "isSame",
+    "signature": "(self, other: 'Shape') -> bool",
+    "description": "Returns True if other and this shape are same, i.e. if they share the"
+  },
+  {
+    "class": "Wire",
+    "name": "isValid",
+    "signature": "(self) -> bool",
+    "description": "Returns True if no defect is detected on the shape S or any of its"
+  },
+  {
+    "class": "Wire",
+    "name": "locate",
+    "signature": "(self: ~T, loc: cadquery.occ_impl.geom.Location) -> ~T",
+    "description": "Apply a location in absolute sense to self"
+  },
+  {
+    "class": "Wire",
+    "name": "located",
+    "signature": "(self: ~T, loc: cadquery.occ_impl.geom.Location) -> ~T",
+    "description": "Apply a location in absolute sense to a copy of self"
+  },
+  {
+    "class": "Wire",
+    "name": "location",
+    "signature": "(self) -> cadquery.occ_impl.geom.Location",
+    "description": "Return the current location"
+  },
+  {
+    "class": "Wire",
+    "name": "locationAt",
+    "signature": "(self: cadquery.occ_impl.shapes.Mixin1DProtocol, d: float, mode: Literal['length', 'parameter'] = 'length', frame: Literal['frenet', 'corrected'] = 'frenet', planar: bool = False) -> cadquery.occ_impl.geom.Location",
+    "description": "Generate a location along the underlying curve."
+  },
+  {
+    "class": "Wire",
+    "name": "locations",
+    "signature": "(self: cadquery.occ_impl.shapes.Mixin1DProtocol, ds: Iterable[float], mode: Literal['length', 'parameter'] = 'length', frame: Literal['frenet', 'corrected'] = 'frenet', planar: bool = False) -> List[cadquery.occ_impl.geom.Location]",
+    "description": "Generate location along the curve"
+  },
+  {
+    "class": "Wire",
+    "name": "makeCircle",
+    "signature": "(radius: float, center: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]], normal: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]]) -> 'Wire'",
+    "description": "Makes a Circle centered at the provided point, having normal in the provided direction"
+  },
+  {
+    "class": "Wire",
+    "name": "makeEllipse",
+    "signature": "(x_radius: float, y_radius: float, center: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]], normal: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]], xDir: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]], angle1: float = 360.0, angle2: float = 360.0, rotation_angle: float = 0.0, closed: bool = True) -> 'Wire'",
+    "description": "Makes an Ellipse centered at the provided point, having normal in the provided direction"
+  },
+  {
+    "class": "Wire",
+    "name": "makeHelix",
+    "signature": "(pitch: float, height: float, radius: float, center: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]] = Vector: (0.0, 0.0, 0.0), dir: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]] = Vector: (0.0, 0.0, 1.0), angle: float = 360.0, lefthand: bool = False) -> 'Wire'",
+    "description": "Make a helix with a given pitch, height and radius"
+  },
+  {
+    "class": "Wire",
+    "name": "makePolygon",
+    "signature": "(listOfVertices: Iterable[Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]]], forConstruction: bool = False, close: bool = False) -> 'Wire'",
+    "description": "Construct a polygonal wire from points."
+  },
+  {
+    "class": "Wire",
+    "name": "matrixOfInertia",
+    "signature": "(obj: 'Shape') -> List[List[float]]",
+    "description": "Calculates the matrix of inertia of an object."
+  },
+  {
+    "class": "Wire",
+    "name": "mesh",
+    "signature": "(self, tolerance: float, angularTolerance: float = 0.1)",
+    "description": "Generate triangulation if none exists."
+  },
+  {
+    "class": "Wire",
+    "name": "mirror",
+    "signature": "(self, mirrorPlane: Union[Literal['XY', 'YX', 'XZ', 'ZX', 'YZ', 'ZY'], ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]] = 'XY', basePointVector: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]] = (0, 0, 0)) -> 'Shape'",
+    "description": "Applies a mirror transform to this Shape. Does not duplicate objects"
+  },
+  {
+    "class": "Wire",
+    "name": "move",
+    "signature": "(self: ~T, loc: cadquery.occ_impl.geom.Location) -> ~T",
+    "description": "Apply a location in relative sense (i.e. update current location) to self"
+  },
+  {
+    "class": "Wire",
+    "name": "moved",
+    "signature": "(self: ~T, loc: cadquery.occ_impl.geom.Location) -> ~T",
+    "description": "Apply a location in relative sense (i.e. update current location) to a copy of self"
+  },
+  {
+    "class": "Wire",
+    "name": "normal",
+    "signature": "(self: cadquery.occ_impl.shapes.Mixin1DProtocol) -> cadquery.occ_impl.geom.Vector",
+    "description": "Calculate the normal Vector. Only possible for planar curves."
+  },
+  {
+    "class": "Wire",
+    "name": "offset2D",
+    "signature": "(self, d: float, kind: Literal['arc', 'intersection', 'tangent'] = 'arc') -> List[ForwardRef('Wire')]",
+    "description": "Offsets a planar wire"
+  },
+  {
+    "class": "Wire",
+    "name": "paramAt",
+    "signature": "(self: cadquery.occ_impl.shapes.Mixin1DProtocol, d: float) -> float",
+    "description": "Compute parameter value at the specified normalized distance."
+  },
+  {
+    "class": "Wire",
+    "name": "positionAt",
+    "signature": "(self: cadquery.occ_impl.shapes.Mixin1DProtocol, d: float, mode: Literal['length', 'parameter'] = 'length') -> cadquery.occ_impl.geom.Vector",
+    "description": "Generate a position along the underlying curve."
+  },
+  {
+    "class": "Wire",
+    "name": "positions",
+    "signature": "(self: cadquery.occ_impl.shapes.Mixin1DProtocol, ds: Iterable[float], mode: Literal['length', 'parameter'] = 'length') -> List[cadquery.occ_impl.geom.Vector]",
+    "description": "Generate positions along the underlying curve"
+  },
+  {
+    "class": "Wire",
+    "name": "project",
+    "signature": "(self: ~T1D, face: 'Face', d: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]], closest: bool = True) -> Union[~T1D, List[~T1D]]",
+    "description": "Project onto a face along the specified direction"
+  },
+  {
+    "class": "Wire",
+    "name": "radius",
+    "signature": "(self: cadquery.occ_impl.shapes.Mixin1DProtocol) -> float",
+    "description": "Calculate the radius."
+  },
+  {
+    "class": "Wire",
+    "name": "rotate",
+    "signature": "(self: ~T, startVector: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]], endVector: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]], angleDegrees: float) -> ~T",
+    "description": "Rotates a shape around an axis."
+  },
+  {
+    "class": "Wire",
+    "name": "scale",
+    "signature": "(self, factor: float) -> 'Shape'",
+    "description": "Scales this shape through a transformation."
+  },
+  {
+    "class": "Wire",
+    "name": "shells",
+    "signature": "(self, selector: Union[cadquery.selectors.Selector, str, NoneType] = None) -> 'Shape'",
+    "description": "Select shells."
+  },
+  {
+    "class": "Wire",
+    "name": "siblings",
+    "signature": "(self, shape: 'Shape', kind: Literal['Vertex', 'Edge', 'Wire', 'Face', 'Shell', 'Solid', 'CompSolid', 'Compound'], level: int = 1) -> 'Compound'",
+    "description": "Iterate over siblings, i.e. shapes within shape that share subshapes of kind with self."
+  },
+  {
+    "class": "Wire",
+    "name": "solids",
+    "signature": "(self, selector: Union[cadquery.selectors.Selector, str, NoneType] = None) -> 'Shape'",
+    "description": "Select solids."
+  },
+  {
+    "class": "Wire",
+    "name": "split",
+    "signature": "(self, *splitters: 'Shape') -> 'Shape'",
+    "description": "Split this shape with the positional arguments."
+  },
+  {
+    "class": "Wire",
+    "name": "startPoint",
+    "signature": "(self: cadquery.occ_impl.shapes.Mixin1DProtocol) -> cadquery.occ_impl.geom.Vector",
+    "description": ":return: a vector representing the start point of this edge"
+  },
+  {
+    "class": "Wire",
+    "name": "stitch",
+    "signature": "(self, other: 'Wire') -> 'Wire'",
+    "description": "Attempt to stitch wires"
+  },
+  {
+    "class": "Wire",
+    "name": "tangentAt",
+    "signature": "(self: cadquery.occ_impl.shapes.Mixin1DProtocol, locationParam: float = 0.5, mode: Literal['length', 'parameter'] = 'length') -> cadquery.occ_impl.geom.Vector",
+    "description": "Compute tangent vector at the specified location."
+  },
+  {
+    "class": "Wire",
+    "name": "tessellate",
+    "signature": "(self, tolerance: float, angularTolerance: float = 0.1) -> Tuple[List[cadquery.occ_impl.geom.Vector], List[Tuple[int, int, int]]]",
+    "description": ""
+  },
+  {
+    "class": "Wire",
+    "name": "toSplines",
+    "signature": "(self: ~T, degree: int = 3, tolerance: float = 0.001, nurbs: bool = False) -> ~T",
+    "description": "Approximate shape with b-splines of the specified degree."
+  },
+  {
+    "class": "Wire",
+    "name": "toVtkPolyData",
+    "signature": "(self, tolerance: Optional[float] = None, angularTolerance: Optional[float] = None, normals: bool = False) -> vtkmodules.vtkCommonDataModel.vtkPolyData",
+    "description": "Convert shape to vtkPolyData"
+  },
+  {
+    "class": "Wire",
+    "name": "transformGeometry",
+    "signature": "(self, tMatrix: cadquery.occ_impl.geom.Matrix) -> 'Shape'",
+    "description": "Transforms this shape by tMatrix."
+  },
+  {
+    "class": "Wire",
+    "name": "transformShape",
+    "signature": "(self, tMatrix: cadquery.occ_impl.geom.Matrix) -> 'Shape'",
+    "description": "Transforms this Shape by tMatrix. Also see :py:meth:`transformGeometry`."
+  },
+  {
+    "class": "Wire",
+    "name": "translate",
+    "signature": "(self: ~T, vector: Union[ForwardRef('Vector'), Tuple[Union[int, float], Union[int, float]], Tuple[Union[int, float], Union[int, float], Union[int, float]]]) -> ~T",
+    "description": "Translates this shape through a transformation."
+  },
+  {
+    "class": "Wire",
+    "name": "vertices",
+    "signature": "(self, selector: Union[cadquery.selectors.Selector, str, NoneType] = None) -> 'Shape'",
+    "description": "Select vertices."
+  },
+  {
+    "class": "Wire",
+    "name": "wires",
+    "signature": "(self, selector: Union[cadquery.selectors.Selector, str, NoneType] = None) -> 'Shape'",
+    "description": "Select wires."
+  }
+]

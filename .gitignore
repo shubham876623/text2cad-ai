@@ -1,0 +1,36 @@
+# Environment
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# ChromaDB index (large binary files)
+data/index/
+src/data/index/
+
+# Outputs (generated files)
+outputs/
+*.step
+*.stl
+*.svg
+*.png
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Duplicate subfolder
+text2cad_rag/
